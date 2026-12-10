@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realm poll - Sleepy Hallows</title>
+<meta name="description" content="Members' weighted vote: which realm should get a new class first?">
+<style>
+  :root { color-scheme: dark; --bg:#0c0b10; --panel:#16141d; --ink:#e9e6f0; --muted:#a39fb4; --accent:#8b6fc7; --line:#2a2733; --ok:#5ec27a; --bad:#e06b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;
+         display:flex; min-height:100vh; align-items:flex-start; justify-content:center; padding:48px 24px; }
+  main { max-width:640px; width:100%; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  h1 { font-size:1.5rem; margin:.1em 0 .4em; }
+  .sub { color:var(--muted); margin:0 0 1.2em; }
+  .opts { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); }
+  .opt { position:relative; border:1px solid var(--line); border-radius:12px; padding:18px 14px; background:#12101a;
+         color:var(--ink); font:inherit; font-weight:700; cursor:pointer; text-align:center; transition:border-color .15s, transform .1s; }
+  .opt small { display:block; font-weight:400; color:var(--muted); margin-top:6px; font-size:.82rem; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); transform:translateY(-1px); }
+  .opt[data-mine="1"] { border-color:var(--ok); }
+  .opt[data-mine="1"]::after { content:"your vote"; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+         background:var(--ok); color:#04170b; font-size:.68rem; font-weight:700; border-radius:999px; padding:1px 8px; }
+  .opt:disabled { opacity:.55; cursor:default; }
+  .weigh { color:var(--muted); font-size:.9rem; margin:.9em 0 0; }
+  .weigh b { color:var(--ink); }
+  .gate { margin-top:1.6em; padding-top:1.4em; border-top:1px solid var(--line); }
+  button.cta { background:var(--accent); color:#fff; border:0; border-radius:9px; padding:12px 20px; font:inherit;
+               font-weight:600; cursor:pointer; }
+  button.cta:disabled { opacity:.5; cursor:default; }
+  .msg { margin-top:1rem; font-size:.92rem; color:var(--muted); }
+  .bad { color:var(--bad); } .ok { color:var(--ok); }
+  .results { margin-top:1.8em; }
+  .bar { margin:.55em 0; }
+  .bar .row { display:flex; justify-content:space-between; font-size:.9rem; margin-bottom:3px; }
+  .bar .track { height:10px; background:#0f0e15; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .bar .fill { height:100%; background:var(--accent); width:0; transition:width .4s; }
+  .bar .fill.alb { background:#a03b3b; } .bar .fill.hib { background:#2f7d4f; } .bar .fill.mid { background:#3b5fa0; }
+  .foot { color:var(--muted); font-size:.8rem; margin-top:1.4em; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1 id="q">Which realm would you like to see have a new class first?</h1>
+    <p class="sub">One ballot per Discord account. Your tier sets how heavy it lands.</p>
+
+    <div class="opts" id="opts">
+      <button class="opt" data-realm="albion" disabled>Albion<small>the realm of Arthur</small></button>
+      <button class="opt" data-realm="hibernia" disabled>Hibernia<small>the realm of the Grove</small></button>
+      <button class="opt" data-realm="midgard" disabled>Midgard<small>the realm of the North</small></button>
+    </div>
+
+    <p class="weigh" id="weigh">You can vote once you're signed in.</p>
+
+    <div class="gate" id="gate">
+      <p class="msg" id="msg">Sign in with the Discord account that's in our server.</p>
+      <button class="cta" id="login">Sign in with Discord</button>
+    </div>
+
+    <div class="results hidden" id="results"></div>
+
+    <p class="foot">Voting is open to Sleepy Hallows Discord members who have logged into the game.<br>
+      Free ballot = 1 vote. Memberships weigh it up: Fan 2, Mega-fan 3, Advocate 4, Backer 5, Founder 6.</p>
+  </div>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/+esm";
+const SUPABASE_URL = "https://cltsqinfyjdxlfdxhuts.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mDRR86y-GXMsXDm64TvKaw_7OxXytaN";
+const FN = SUPABASE_URL + "/functions/v1/poll";
+const SLUG = "new-class-realm";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", persistSession: true } });
+
+const $ = (id) => document.getElementById(id);
+const optsEl = $("opts");
+let providerToken = sessionStorage.getItem("sh_poll_tok") || null;
+
+async function api(action, extra, token) {
+  const r = await fetch(FN, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + (token || SUPABASE_KEY) },
+    body: JSON.stringify({ action, slug: SLUG, providerToken, ...(extra || {}) }),
+  });
+  return { status: r.status, data: await r.json().catch(() => ({})) };
+}
+
+function renderResults(rows, total) {
+  const box = $("results");
+  if (!rows) { box.classList.add("hidden"); return; }
+  const names = { albion: "Albion", hibernia: "Hibernia", midgard: "Midgard" };
+  const cls = { albion: "alb", hibernia: "hib", midgard: "mid" };
+  box.innerHTML = "";
+  for (const r of rows) {
+    const pct = total > 0 ? Math.round((r.weight / total) * 100) : 0;
+    const div = document.createElement("div");
+    div.className = "bar";
+    div.innerHTML = '<div class="row"><span>' + names[r.realm] + '</span><span>' + r.weight + ' votes (' + pct + '%)</span></div>' +
+      '<div class="track"><div class="fill ' + cls[r.realm] + '" style="width:' + pct + '%"></div></div>';
+    box.appendChild(div);
+  }
+  box.classList.remove("hidden");
+}
+
+function setMine(realm) {
+  for (const b of optsEl.querySelectorAll(".opt")) b.dataset.mine = b.dataset.realm === realm ? "1" : "0";
+}
+
+function enableOptions(on) {
+  for (const b of optsEl.querySelectorAll(".opt")) b.disabled = !on;
+}
+
+async function load(authToken) {
+  const r = await api("info", {}, authToken);
+  const d = r.data || {};
+  if (d.results) renderResults(d.results, d.total || 0);
+  if (d.me && !d.me.error) {
+    enableOptions(true);
+    setMine(d.me.vote || null);
+    $("weigh").innerHTML = "Your ballot weighs <b>" + d.me.weight + "</b>" + (d.me.vote ? " and is currently on <b>" + d.me.vote[0].toUpperCase() + d.me.vote.slice(1) + "</b>. Pick another to move it." : ". Pick a realm.");
+    $("gate").classList.add("hidden");
+    $("msg").textContent = "";
+  } else if (d.me && d.me.error) {
+    enableOptions(false);
+    $("gate").classList.remove("hidden");
+    $("login").disabled = false;
+    $("login").classList.add("hidden");
+    $("msg").innerHTML = '<span class="bad">' + (d.me.message || "Sign-in needed.") + '</span>';
+  }
+}
+
+optsEl.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  enableOptions(false);
+  $("weigh").textContent = "Casting your ballot...";
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) { enableOptions(true); return; }
+  const r = await api("vote", { realm: btn.dataset.realm }, session.access_token);
+  const d = r.data || {};
+  if (r.status === 200 && d.ok) {
+    enableOptions(true);
+    setMine(btn.dataset.realm);
+    $("weigh").innerHTML = "Your ballot weighs <b>" + d.weight + "</b> and is on <b>" + btn.dataset.realm[0].toUpperCase() + btn.dataset.realm.slice(1) + "</b>. Pick another to move it.";
+    if (d.results) renderResults(d.results, d.total || 0);
+  } else {
+    enableOptions(true);
+    $("msg").innerHTML = '<span class="bad">' + (d.message || "Could not record your vote.") + '</span>';
+    $("gate").classList.remove("hidden");
+  }
+});
+
+$("login").addEventListener("click", async () => {
+  $("login").disabled = true;
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "discord",
+    options: { scopes: "identify guilds.members.read", redirectTo: location.origin + "/poll/" },
+  });
+  if (error) { $("msg").innerHTML = '<span class="bad">Could not start Discord sign-in: ' + error.message + '</span>'; $("login").disabled = false; }
+});
+
+(async () => {
+  // first load after the OAuth redirect: capture the Discord provider token, then clean the URL
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session && session.provider_token) {
+    providerToken = session.provider_token;
+    sessionStorage.setItem("sh_poll_tok", providerToken);
+    history.replaceState({}, "", location.pathname);
+  }
+  if (session) await load(session.access_token);
+  else $("login").disabled = false;
+})();
+</script>
+</body>
+</html>
