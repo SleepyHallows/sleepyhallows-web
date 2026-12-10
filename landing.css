@@ -1,7 +1,11 @@
 /* Sleepy Hallows — illustrated landing page enhancements (scoped solely to index.html; cleanly reversible). */
 
 /* Ambient floating hero embers + tightened above-the-fold hero proportions */
-.hero { position: relative; padding-block: 26px 24px; }
+.hero { position: relative; padding-block: 26px 32px; }
+.hero-scrim {
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+}
 .hero .logo { width: clamp(116px, 15vw, 146px); margin-bottom: 6px; }
 .hero .eyebrow { font-size: .88rem; margin-bottom: .28rem; }
 .hero .promise { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.03; }
