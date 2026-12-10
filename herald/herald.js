@@ -1,4 +1,4 @@
-// Sleepy Hallows Herald - standings (seeded placeholder data until the shard is live).
+﻿// Sleepy Hallows Herald - standings (seeded placeholder data until the shard is live).
 const REALM = { 1: "Albion", 2: "Midgard", 3: "Hibernia" };
 const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;" }[c]));
 function table(list) {
@@ -11,7 +11,7 @@ function table(list) {
 }
 const bar = (cls, name, n) => `<div class="pb ${cls}"><div class="n">${n}</div><div class="l">${name}</div></div>`;
 
-const POPULATION = { 1: 468, 2: 413, 3: 441 };
+const POPULATION = { 1: 462, 2: 523, 3: 407 };
 const ROSTER = [
   { name: "Aldric", realm: 1, class_name: "Paladin", level: 44, realm_points: 1284930, guild_name: "Emberwatch" },
   { name: "Astrid", realm: 2, class_name: "Skald", level: 44, realm_points: 1177410, guild_name: "Frostfang Clan" },
@@ -84,3 +84,4 @@ function init() {
   });
 }
 init();
+
