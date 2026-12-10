@@ -56,16 +56,17 @@ async function discordMember(token: string): Promise<Member> {
   return { status: "error", roles: [], detail: "rate limited" };
 }
 
-// Map the member's roles to a weight. Role ids come from secrets when set; otherwise resolve
-// guild role names through the same provider token (best effort).
+// Map the member roles to a weight. Role ids come from secrets when set; otherwise resolve
+// guild role names with the bot token (falls back to the provider token).
 async function weightFor(member: Member, providerToken: string): Promise<number> {
-  let map: Record<string, string> = {};
+  const map: Record<string, string> = {};
   for (const [name, id] of Object.entries(TIER_ENV)) if (id) map[id] = name;
 
   if (Object.keys(map).length === 0) {
     try {
+      const bot = env("POLL_BOT_TOKEN");
       const r = await fetch(`https://discord.com/api/v10/guilds/${GUILD_ID}/roles`,
-        { headers: { Authorization: `Bearer ${providerToken}` }, signal: AbortSignal.timeout(5000) });
+        { headers: { Authorization: bot ? `Bot ${bot}` : `Bearer ${providerToken}` }, signal: AbortSignal.timeout(5000) });
       if (r.ok) {
         const roles = await r.json();
         for (const role of roles) if (TIER_NAMES[String(role.name).toLowerCase()]) map[role.id] = String(role.name).toLowerCase();
