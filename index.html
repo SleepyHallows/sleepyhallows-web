@@ -84,7 +84,6 @@
   <p class="dream">The realm war you remember &mdash; the game we all dreamed of &mdash; reborn.</p>
   <div class="cta">
     <a class="btn primary" href="/enter/">Download the client</a>
-    <a class="btn" href="/poll/">Vote in Realm Poll</a>
     <a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a>
   </div>
   <div class="rule" style="margin-top:28px"><span><i class="live-orb" aria-hidden="true"></i>ALPHA 3 CURRENTLY LIVE</span></div>
@@ -92,18 +91,6 @@
 
 <main>
   <div class="wrap gut">
-    <aside class="poll-banner" aria-label="Active realm poll">
-      <div class="poll-banner-copy">
-        <p class="poll-banner-kicker">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          Realm Council Ballot &middot; Open Now
-        </p>
-        <h3>Which realm should receive a new class first?</h3>
-        <p class="poll-banner-meta">Pledge for Albion, Hibernia, or Midgard &mdash; <b id="homePollCountdown">closing soon</b></p>
-      </div>
-      <a class="btn primary" href="/poll/">Cast Your Ballot</a>
-    </aside>
-
     <section class="dev-news" id="developer-news" aria-labelledby="dev-news-heading">
       <div class="section-h">
         <h2 id="dev-news-heading">Developer News</h2>
@@ -139,20 +126,25 @@
             </div>
           </div>
           <div class="dev-cta">
-            <a class="btn" href="/poll/">Vote in Realm Poll</a>
+            <a class="btn" href="/chronicle/">Read the Chronicle</a>
           </div>
         </div>
       </article>
     </section>
 
-    <section aria-labelledby="realms-heading">
+    <section id="realm-poll" aria-labelledby="realms-heading">
       <div class="section-h">
-        <h2 id="realms-heading">The Three Realms</h2>
-        <p>Choose your allegiance</p>
-        <div class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg></div>
+        <h2 id="realms-heading">Realm Council Poll</h2>
+        <p>Which realm should receive a new class first? Pick a banner to cast your ballot.</p>
+        <div class="poll-status-pill">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Live Vote</span>
+          <span>&middot;</span>
+          <b id="homePollCountdown">Closes soon</b>
+        </div>
       </div>
-      <div class="realms-illu" id="homeRealms">
-        <article class="realm-card alb" data-realm="albion">
+      <div class="realms-illu">
+        <a class="realm-card alb" href="/poll/?pick=albion">
           <div class="realm-art">
             <img src="/poll/img/albion.jpg" alt="Albion — crimson-bannered Arthurian citadel at twilight" loading="lazy">
             <div class="realm-wash"></div>
@@ -165,11 +157,11 @@
             <h3>Albion</h3>
             <span class="realm-motto">The Realm of Arthur</span>
             <p>Knights of the Round Table, towering stone keeps, and the crimson banners of Camelot.</p>
-            <a class="realm-pledge" href="/poll/">Pledge for Albion</a>
+            <span class="realm-pledge">Vote Albion &rarr;</span>
           </div>
-        </article>
+        </a>
 
-        <article class="realm-card mid" data-realm="midgard">
+        <a class="realm-card mid" href="/poll/?pick=midgard">
           <div class="realm-art">
             <img src="/poll/img/midgard.jpg" alt="Midgard — frostbound Nordic mountain fortress and glowing blue runestones" loading="lazy">
             <div class="realm-wash"></div>
@@ -182,11 +174,11 @@
             <h3>Midgard</h3>
             <span class="realm-motto">The Realm of Morgana</span>
             <p>The warriors of the frozen North, sapphire runestones, and the halls of the old gods.</p>
-            <a class="realm-pledge" href="/poll/">Pledge for Midgard</a>
+            <span class="realm-pledge">Vote Midgard &rarr;</span>
           </div>
-        </article>
+        </a>
 
-        <article class="realm-card hib" data-realm="hibernia">
+        <a class="realm-card hib" href="/poll/?pick=hibernia">
           <div class="realm-art">
             <img src="/poll/img/hibernia.jpg" alt="Hibernia — mossy Celtic standing stones and emerald fae-light" loading="lazy">
             <div class="realm-wash"></div>
@@ -199,10 +191,11 @@
             <h3>Hibernia</h3>
             <span class="realm-motto">The Realm of Mordred</span>
             <p>The Celts, ancient standing stones, and the emerald fae mysteries of Erin.</p>
-            <a class="realm-pledge" href="/poll/">Pledge for Hibernia</a>
+            <span class="realm-pledge">Vote Hibernia &rarr;</span>
           </div>
-        </article>
+        </a>
       </div>
+      <p class="poll-foot-note">One ballot per Discord account &middot; Boost your voting power up to &times;6 on <a href="https://www.patreon.com/SleepyHallows" target="_blank" rel="noopener noreferrer">Patreon</a>.</p>
     </section>
 
     <section aria-labelledby="pillars-heading">
@@ -272,31 +265,18 @@
     v.addEventListener("ended", () => btn.classList.remove("is-hidden"));
   }
 
-  // Interactive realm card click highlight
-  const realms = document.getElementById("homeRealms");
-  if (realms) {
-    realms.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      const card = e.target.closest(".realm-card");
-      if (!card) return;
-      const wasPicked = card.dataset.picked === "1";
-      for (const c of realms.querySelectorAll(".realm-card")) c.dataset.picked = "0";
-      if (!wasPicked) card.dataset.picked = "1";
-    });
-  }
-
-  // Live poll countdown on the homepage spotlight ribbon (Monday Dec 14, 2026 8:00 AM PST)
+  // Live poll countdown on the unified Realm Council Poll section (Monday Dec 14, 2026 8:00 AM PST)
   const cdEl = document.getElementById("homePollCountdown");
   if (cdEl) {
     const closeMs = Date.parse("2026-12-14T16:00:00Z");
     const tick = () => {
       const diff = closeMs - Date.now();
-      if (diff <= 0) { cdEl.textContent = "voting closed"; return; }
+      if (diff <= 0) { cdEl.textContent = "Voting Closed"; return; }
       const s = Math.floor(diff / 1000);
       const d = Math.floor(s / 86400);
       const h = Math.floor((s % 86400) / 3600);
       const m = Math.floor((s % 3600) / 60);
-      cdEl.textContent = "closes in " + d + "d " + h + "h " + m + "m";
+      cdEl.textContent = "Closes in " + d + "d " + h + "h " + m + "m";
     };
     tick();
     setInterval(tick, 30000);

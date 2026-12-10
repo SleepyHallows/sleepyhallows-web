@@ -581,6 +581,15 @@ let providerToken = readStoredToken();
 if (providerToken) saveStoredToken(providerToken);
 let mineRealm = null;
 let selected = null;
+let initialPick = null;
+try {
+  const p = new URLSearchParams(location.search).get("pick");
+  if (p && LABELS[p]) { initialPick = p; sessionStorage.setItem("sh_poll_pick", p); }
+  else {
+    const saved = sessionStorage.getItem("sh_poll_pick");
+    if (saved && LABELS[saved]) initialPick = saved;
+  }
+} catch { /* ignore */ }
 let hasVote = false;
 let pollOpen = true;
 let myWeight = 1;
@@ -877,7 +886,8 @@ async function load(authToken) {
     if (pollOpen) submitEl.classList.remove("hidden");
     else submitEl.classList.add("hidden");
     setMine(d.me.vote || null);
-    setSelected(d.me.vote || null);
+    setSelected(d.me.vote || initialPick || null);
+    if (initialPick) { initialPick = null; try { sessionStorage.removeItem("sh_poll_pick"); } catch {} }
     setWeighStatus(myWeight, myTier, d.me.vote || null, pollOpen);
     $("gate").classList.add("hidden");
     setMsg("", "");

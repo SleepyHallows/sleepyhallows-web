@@ -27,36 +27,26 @@
   100% { transform: translate3d(-12px, -420px, 0) scale(.5); opacity: 0; }
 }
 
-/* Poll Spotlight Strip */
-.poll-banner {
-  position: relative; max-width: 960px; margin: 14px auto 0; padding: 18px 24px;
-  border-radius: 10px; overflow: hidden;
-  border: 1px solid rgba(201,164,76,.45);
-  background:
-    radial-gradient(90% 140% at 12% 50%, rgba(226,74,68,.16), transparent 55%),
-    radial-gradient(90% 140% at 50% 50%, rgba(63,207,114,.11), transparent 55%),
-    radial-gradient(90% 140% at 88% 50%, rgba(74,150,240,.16), transparent 55%),
-    rgba(20,16,13,.92);
-  box-shadow: 0 14px 36px rgba(0,0,0,.52), inset 0 0 0 1px rgba(230,200,120,.1);
-  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+/* Unified Realm Poll section header + countdown pill */
+.poll-status-pill {
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  margin-top: 16px; padding: 7px 18px; border-radius: 999px;
+  border: 1px solid rgba(201,164,76,.42);
+  background: radial-gradient(100% 140% at 50% 0%, rgba(201,164,76,.14), transparent 70%), rgba(16,13,10,.86);
+  box-shadow: 0 8px 22px rgba(0,0,0,.45);
+  font-family: var(--display); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--parch);
 }
-.poll-banner-copy { min-width: 0; flex: 1 1 360px; }
-.poll-banner-kicker {
-  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px;
-  font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold2);
+.poll-status-pill .dots { display: inline-flex; gap: 4px; }
+.poll-status-pill .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.poll-status-pill .dots i:nth-child(1){background:#e24a44;box-shadow:0 0 8px rgba(226,74,68,.8)}
+.poll-status-pill .dots i:nth-child(2){background:#4a96f0;box-shadow:0 0 8px rgba(74,150,240,.8)}
+.poll-status-pill .dots i:nth-child(3){background:#3fcf72;box-shadow:0 0 8px rgba(63,207,114,.8)}
+.poll-status-pill b { color: var(--gold2); font-weight: 700; }
+.poll-foot-note {
+  text-align: center; margin: 18px auto 0; max-width: 640px;
+  color: var(--muted); font-size: 1rem; font-style: italic;
 }
-.poll-banner-kicker .dots { display: inline-flex; gap: 4px; }
-.poll-banner-kicker .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
-.poll-banner-kicker .dots i:nth-child(1){background:#e24a44;box-shadow:0 0 8px rgba(226,74,68,.8)}
-.poll-banner-kicker .dots i:nth-child(2){background:#3fcf72;box-shadow:0 0 8px rgba(63,207,114,.8)}
-.poll-banner-kicker .dots i:nth-child(3){background:#4a96f0;box-shadow:0 0 8px rgba(74,150,240,.8)}
-.poll-banner h3 {
-  font-size: clamp(1.15rem, 2.2vw, 1.42rem); color: var(--parch); letter-spacing: .03em; margin: 0;
-}
-.poll-banner-meta {
-  margin: 4px 0 0; font-size: .98rem; color: var(--muted); font-style: italic;
-}
-.poll-banner-meta b { color: var(--gold2); font-style: normal; font-family: var(--display); font-size: .86rem; letter-spacing: .08em; }
+.poll-foot-note a { color: var(--gold2); font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Section ornament divider */
 .sec-orn {
@@ -79,9 +69,10 @@
   border-radius: 12px; border: 1.5px solid var(--line);
   background: linear-gradient(180deg, #1a1511, #120f0c);
   box-shadow: 0 14px 34px rgba(0,0,0,.55);
-  text-align: center; cursor: pointer;
+  text-align: center; text-decoration: none; color: inherit; cursor: pointer;
   transition: transform .24s ease, border-color .24s ease, box-shadow .28s ease;
 }
+.realm-card:hover { text-decoration: none; }
 .realm-card.alb { --home:#e24a44; --deep:#6b1815; --glow:rgba(226,74,68,.52); --tint:rgba(226,74,68,.20); --soft:#f5a6a2; }
 .realm-card.mid { --home:#4a96f0; --deep:#183e70; --glow:rgba(74,150,240,.52); --tint:rgba(74,150,240,.20); --soft:#a6cdf9; }
 .realm-card.hib { --home:#3fcf72; --deep:#16542d; --glow:rgba(63,207,114,.48); --tint:rgba(63,207,114,.18); --soft:#9ce8b6; }
@@ -224,5 +215,4 @@
 
 @media (max-width: 860px) {
   .realms-illu, .pillars { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
-  .poll-banner { padding: 18px; }
 }
