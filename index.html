@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sleepy Hallows &mdash; Dark Age of Camelot in Unreal Engine</title>
-<meta name="description" content="Sleepy Hallows is a Dark Age of Camelot (DAoC) freeshard reforged in Unreal Engine 5 - classic three-realm, realm-vs-realm gameplay with a modern Unreal Engine client. In early alpha.">
+<meta name="description" content="Sleepy Hallows is a Dark Age of Camelot (DAoC) freeshard reforged in Unreal Engine 5 - classic three-realm, realm-vs-realm gameplay with a modern Unreal Engine client. Alpha 3 is live.">
 <link rel="canonical" href="https://sleepyhallows.com/">
 <meta property="og:title" content="Sleepy Hallows - Dark Age of Camelot in Unreal Engine">
-<meta property="og:description" content="A DAoC freeshard reforged in Unreal Engine 5. Three realms, realm-vs-realm, modern graphics. In alpha.">
+<meta property="og:description" content="A DAoC freeshard reforged in Unreal Engine 5. Three realms, realm-vs-realm, modern graphics. Alpha 3 is live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sleepyhallows.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
 <header class="nav gut">
@@ -30,6 +31,9 @@
 
 <section class="hero gut">
   <div class="hero-scrim"></div>
+  <div class="embers" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <svg class="logo" viewBox="-28 -26 168 190" role="img" aria-label="Sleepy Hallows crest">
     <defs>
       <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
@@ -78,16 +82,33 @@
   <p class="eyebrow">Sleepy Hallows</p>
   <h1 class="promise">Dark Age of Camelot<span class="reforged">reforged in</span><span class="ue">Unreal Engine&nbsp;5</span></h1>
   <p class="dream">The realm war you remember &mdash; the game we all dreamed of &mdash; reborn.</p>
-  <div class="cta"><a class="btn primary" href="/enter/">Download the client</a><a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a></div>
+  <div class="cta">
+    <a class="btn primary" href="/enter/">Download the client</a>
+    <a class="btn" href="/poll/">Vote in Realm Poll</a>
+    <a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a>
+  </div>
   <div class="rule" style="margin-top:28px"><span><i class="live-orb" aria-hidden="true"></i>ALPHA 3 CURRENTLY LIVE</span></div>
 </section>
 
 <main>
   <div class="wrap gut">
+    <aside class="poll-banner" aria-label="Active realm poll">
+      <div class="poll-banner-copy">
+        <p class="poll-banner-kicker">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          Realm Council Ballot &middot; Open Now
+        </p>
+        <h3>Which realm should receive a new class first?</h3>
+        <p class="poll-banner-meta">Pledge for Albion, Hibernia, or Midgard &mdash; <b id="homePollCountdown">closing soon</b></p>
+      </div>
+      <a class="btn primary" href="/poll/">Cast Your Ballot</a>
+    </aside>
+
     <section class="dev-news" id="developer-news" aria-labelledby="dev-news-heading">
       <div class="section-h">
         <h2 id="dev-news-heading">Developer News</h2>
         <p>First looks from the forge</p>
+        <div class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg></div>
       </div>
       <article class="dev-card">
         <div class="dev-head">
@@ -124,35 +145,117 @@
       </article>
     </section>
 
-    <div class="section-h"><h2>The Three Realms</h2><p>Choose your allegiance</p></div>
-    <div class="realms">
-      <div class="realm alb">
-        <svg class="crest" viewBox="0 0 56 68" aria-hidden="true"><path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#1a1210" stroke="#b23a33" stroke-width="2"/><path d="M28 16 v20 M19 25 h18" stroke="#d98a84" stroke-width="2.6"/></svg>
-        <h3>Albion</h3><p>Knights of the Round Table and the legacy of Arthur.</p>
+    <section aria-labelledby="realms-heading">
+      <div class="section-h">
+        <h2 id="realms-heading">The Three Realms</h2>
+        <p>Choose your allegiance</p>
+        <div class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg></div>
       </div>
-      <div class="realm mid">
-        <svg class="crest" viewBox="0 0 56 68" aria-hidden="true"><path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#101520" stroke="#3f74b0" stroke-width="2"/><path d="M28 14 v26 M20 20 h16 M23 20 v-5 h10 v5" stroke="#8fb6e3" stroke-width="2.6" fill="none"/></svg>
-        <h3>Midgard</h3><p>The warriors of the frozen North and the old gods.</p>
-      </div>
-      <div class="realm hib">
-        <svg class="crest" viewBox="0 0 56 68" aria-hidden="true"><path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#101a12" stroke="#3f8a54" stroke-width="2"/><path d="M28 18 a7 7 0 1 0 .01 0 M28 25 v14" stroke="#8fcf9f" stroke-width="2.4" fill="none"/></svg>
-        <h3>Hibernia</h3><p>The Celts, the fae and the green mysteries of Erin.</p>
-      </div>
-    </div>
+      <div class="realms-illu" id="homeRealms">
+        <article class="realm-card alb" data-realm="albion">
+          <div class="realm-art">
+            <img src="/poll/img/albion.jpg" alt="Albion — crimson-bannered Arthurian citadel at twilight" loading="lazy">
+            <div class="realm-wash"></div>
+          </div>
+          <svg class="crest" viewBox="0 0 56 68" aria-hidden="true">
+            <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#1e1010" stroke="#e24a44" stroke-width="2.4"/>
+            <path d="M28 16 v22 M18 26 h20" stroke="#f5a6a2" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="realm-body">
+            <h3>Albion</h3>
+            <span class="realm-motto">The Realm of Arthur</span>
+            <p>Knights of the Round Table, towering stone keeps, and the crimson banners of Camelot.</p>
+            <a class="realm-pledge" href="/poll/">Pledge for Albion</a>
+          </div>
+        </article>
 
-    <div class="section-h"><h2>What Sleepy Hallows Is</h2><p>The old world, newly lit</p></div>
-    <div class="creed">
-      <div class="row"><div class="k">The client</div><div class="v">An original Unreal&nbsp;Engine&nbsp;5 build &mdash; modern rendering, lighting and effects, built to feel like DAoC.</div></div>
-      <div class="row"><div class="k">The war</div><div class="v">Classic realm-vs-realm across the frontiers &mdash; keeps, relics and the three-realm balance.</div></div>
-      <div class="row"><div class="k">The shard</div><div class="v">Built to be familiar &mdash; using mainstream patches, with quality-of-life changes and a few unique surprises.</div></div>
-    </div>
+        <article class="realm-card mid" data-realm="midgard">
+          <div class="realm-art">
+            <img src="/poll/img/midgard.jpg" alt="Midgard — frostbound Nordic mountain fortress and glowing blue runestones" loading="lazy">
+            <div class="realm-wash"></div>
+          </div>
+          <svg class="crest" viewBox="0 0 56 68" aria-hidden="true">
+            <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#0e1624" stroke="#4a96f0" stroke-width="2.4"/>
+            <path d="M28 14 v26 M20 20 h16 M23 20 v-5 h10 v5" stroke="#a6cdf9" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="realm-body">
+            <h3>Midgard</h3>
+            <span class="realm-motto">The Realm of Morgana</span>
+            <p>The warriors of the frozen North, sapphire runestones, and the halls of the old gods.</p>
+            <a class="realm-pledge" href="/poll/">Pledge for Midgard</a>
+          </div>
+        </article>
 
-    <div class="panel">
-      <h2>Alpha 1 begins Thursday, November 19</h2>
-      <p>At 3&nbsp;PM Pacific the realms open for alpha testing. Expect rough edges, and help us forge it &mdash; access is
-         through our Discord.</p>
-      <div class="cta" style="margin-top:22px"><a class="btn primary" href="https://discord.gg/sleepyhallows">Join the Discord</a></div>
-      <div class="alpha" style="margin-top:20px"><span class="ember"></span>Nov 19 &middot; 3 PM Pacific</div>
+        <article class="realm-card hib" data-realm="hibernia">
+          <div class="realm-art">
+            <img src="/poll/img/hibernia.jpg" alt="Hibernia — mossy Celtic standing stones and emerald fae-light" loading="lazy">
+            <div class="realm-wash"></div>
+          </div>
+          <svg class="crest" viewBox="0 0 56 68" aria-hidden="true">
+            <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#0f1d13" stroke="#3fcf72" stroke-width="2.4"/>
+            <path d="M28 18 a7 7 0 1 0 .01 0 M28 25 v15" stroke="#9ce8b6" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="realm-body">
+            <h3>Hibernia</h3>
+            <span class="realm-motto">The Realm of Mordred</span>
+            <p>The Celts, ancient standing stones, and the emerald fae mysteries of Erin.</p>
+            <a class="realm-pledge" href="/poll/">Pledge for Hibernia</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="pillars-heading">
+      <div class="section-h">
+        <h2 id="pillars-heading">What Sleepy Hallows Is</h2>
+        <p>The old world, newly lit</p>
+        <div class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg></div>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-art">
+            <span class="pillar-tag">Unreal Engine 5</span>
+            <img src="/img/pillar-client.jpg" alt="Medieval stone bridge and valley fortress bathed in golden twilight" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3>The Client</h3>
+            <p>An original Unreal&nbsp;Engine&nbsp;5 build &mdash; modern rendering, dynamic lighting, mist, and spell effects crafted to feel unmistakably like DAoC.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-art">
+            <span class="pillar-tag">Realm vs. Realm</span>
+            <img src="/img/pillar-war.jpg" alt="Three-realm siege battle beneath a twilight frontier fortress" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3>The War</h3>
+            <p>Classic three-realm warfare across living frontiers &mdash; keeps, towers, siege engines, relics, and the fierce balance that defined a generation.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-art">
+            <span class="pillar-tag">Freeshard</span>
+            <img src="/img/pillar-shard.jpg" alt="Candlelit medieval war-room table with frontier map, longsword, and hearth fire" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3>The Shard</h3>
+            <p>Built to feel like home &mdash; grounded in familiar mainstream patches with thoughtful quality-of-life refinements and a few fresh surprises.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="panel alpha-live">
+      <div class="live-badge"><i class="live-orb" aria-hidden="true"></i>Alpha 3 Currently Live</div>
+      <h2>Step into the frontier today</h2>
+      <p>The realms are open for Alpha&nbsp;3 testing. Download the launcher, sign in with Discord, and help us forge the world ahead of launch.</p>
+      <div class="cta" style="margin-top:24px">
+        <a class="btn primary" href="/enter/">Download the Client</a>
+        <a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a>
+      </div>
+      <p class="patreon-sub">Want to help shape the shard? Back development on <a href="https://www.patreon.com/SleepyHallows" target="_blank" rel="noopener noreferrer">Patreon</a> for weighted council ballots.</p>
     </div>
   </div>
 </main>
@@ -163,10 +266,41 @@
 (() => {
   const v = document.getElementById("devVideo");
   const btn = document.getElementById("devPlay");
-  if (!v || !btn) return;
-  btn.addEventListener("click", () => { btn.classList.add("is-hidden"); v.play().catch(() => {}); });
-  v.addEventListener("play", () => btn.classList.add("is-hidden"));
-  v.addEventListener("ended", () => btn.classList.remove("is-hidden"));
+  if (v && btn) {
+    btn.addEventListener("click", () => { btn.classList.add("is-hidden"); v.play().catch(() => {}); });
+    v.addEventListener("play", () => btn.classList.add("is-hidden"));
+    v.addEventListener("ended", () => btn.classList.remove("is-hidden"));
+  }
+
+  // Interactive realm card click highlight
+  const realms = document.getElementById("homeRealms");
+  if (realms) {
+    realms.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".realm-card");
+      if (!card) return;
+      const wasPicked = card.dataset.picked === "1";
+      for (const c of realms.querySelectorAll(".realm-card")) c.dataset.picked = "0";
+      if (!wasPicked) card.dataset.picked = "1";
+    });
+  }
+
+  // Live poll countdown on the homepage spotlight ribbon (Monday Dec 14, 2026 8:00 AM PST)
+  const cdEl = document.getElementById("homePollCountdown");
+  if (cdEl) {
+    const closeMs = Date.parse("2026-12-14T16:00:00Z");
+    const tick = () => {
+      const diff = closeMs - Date.now();
+      if (diff <= 0) { cdEl.textContent = "voting closed"; return; }
+      const s = Math.floor(diff / 1000);
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      cdEl.textContent = "closes in " + d + "d " + h + "h " + m + "m";
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
 })();
 </script>
 </body>

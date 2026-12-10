@@ -1,0 +1,228 @@
+/* Sleepy Hallows — illustrated landing page enhancements (scoped solely to index.html; cleanly reversible). */
+
+/* Ambient floating hero embers */
+.hero { position: relative; }
+.embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.embers span {
+  position: absolute; bottom: -12px; width: 4px; height: 4px; border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #e6c878 45%, rgba(201,164,76,0) 100%);
+  box-shadow: 0 0 10px 2px rgba(230,200,120,.55);
+  opacity: 0;
+}
+.embers span:nth-child(1){left:12%;width:3px;height:3px;animation-delay:0s;animation-duration:11s}
+.embers span:nth-child(2){left:24%;width:5px;height:5px;animation-delay:2.2s;animation-duration:14s}
+.embers span:nth-child(3){left:37%;width:3px;height:3px;animation-delay:5.1s;animation-duration:12s}
+.embers span:nth-child(4){left:52%;width:4px;height:4px;animation-delay:1.4s;animation-duration:13s}
+.embers span:nth-child(5){left:66%;width:5px;height:5px;animation-delay:3.8s;animation-duration:15s}
+.embers span:nth-child(6){left:78%;width:3px;height:3px;animation-delay:6.4s;animation-duration:11.5s}
+.embers span:nth-child(7){left:88%;width:4px;height:4px;animation-delay:0.8s;animation-duration:13.5s}
+.embers span:nth-child(8){left:44%;width:3px;height:3px;animation-delay:7.5s;animation-duration:12.5s}
+@media (prefers-reduced-motion: no-preference) {
+  .embers span { animation-name: emberRise; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+}
+@keyframes emberRise {
+  0%   { transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+  15%  { opacity: .75; }
+  55%  { transform: translate3d(18px, -210px, 0) scale(1.1); opacity: .55; }
+  100% { transform: translate3d(-12px, -420px, 0) scale(.5); opacity: 0; }
+}
+
+/* Poll Spotlight Strip */
+.poll-banner {
+  position: relative; max-width: 960px; margin: 14px auto 0; padding: 18px 24px;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(201,164,76,.45);
+  background:
+    radial-gradient(90% 140% at 12% 50%, rgba(226,74,68,.16), transparent 55%),
+    radial-gradient(90% 140% at 50% 50%, rgba(63,207,114,.11), transparent 55%),
+    radial-gradient(90% 140% at 88% 50%, rgba(74,150,240,.16), transparent 55%),
+    rgba(20,16,13,.92);
+  box-shadow: 0 14px 36px rgba(0,0,0,.52), inset 0 0 0 1px rgba(230,200,120,.1);
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+}
+.poll-banner-copy { min-width: 0; flex: 1 1 360px; }
+.poll-banner-kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px;
+  font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold2);
+}
+.poll-banner-kicker .dots { display: inline-flex; gap: 4px; }
+.poll-banner-kicker .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.poll-banner-kicker .dots i:nth-child(1){background:#e24a44;box-shadow:0 0 8px rgba(226,74,68,.8)}
+.poll-banner-kicker .dots i:nth-child(2){background:#3fcf72;box-shadow:0 0 8px rgba(63,207,114,.8)}
+.poll-banner-kicker .dots i:nth-child(3){background:#4a96f0;box-shadow:0 0 8px rgba(74,150,240,.8)}
+.poll-banner h3 {
+  font-size: clamp(1.15rem, 2.2vw, 1.42rem); color: var(--parch); letter-spacing: .03em; margin: 0;
+}
+.poll-banner-meta {
+  margin: 4px 0 0; font-size: .98rem; color: var(--muted); font-style: italic;
+}
+.poll-banner-meta b { color: var(--gold2); font-style: normal; font-family: var(--display); font-size: .86rem; letter-spacing: .08em; }
+
+/* Section ornament divider */
+.sec-orn {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  max-width: 240px; margin: 12px auto 0; color: var(--gold); opacity: .8;
+}
+.sec-orn::before, .sec-orn::after {
+  content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--gold)); opacity: .55;
+}
+.sec-orn::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.sec-orn svg { width: 12px; height: 12px; flex: 0 0 auto; }
+
+/* Illustrated Three Realms Cards */
+.realms-illu {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px;
+}
+.realm-card {
+  --home: var(--gold); --deep: #4c3a14; --glow: rgba(201,164,76,.45); --tint: rgba(201,164,76,.16); --soft: var(--gold2);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 12px; border: 1.5px solid var(--line);
+  background: linear-gradient(180deg, #1a1511, #120f0c);
+  box-shadow: 0 14px 34px rgba(0,0,0,.55);
+  text-align: center; cursor: pointer;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .28s ease;
+}
+.realm-card.alb { --home:#e24a44; --deep:#6b1815; --glow:rgba(226,74,68,.52); --tint:rgba(226,74,68,.20); --soft:#f5a6a2; }
+.realm-card.mid { --home:#4a96f0; --deep:#183e70; --glow:rgba(74,150,240,.52); --tint:rgba(74,150,240,.20); --soft:#a6cdf9; }
+.realm-card.hib { --home:#3fcf72; --deep:#16542d; --glow:rgba(63,207,114,.48); --tint:rgba(63,207,114,.18); --soft:#9ce8b6; }
+.realm-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 4;
+  background: linear-gradient(90deg, transparent, var(--home), transparent);
+  opacity: .75; transition: opacity .24s ease;
+}
+.realm-art {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #0e0c0a;
+}
+.realm-art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s ease, filter .3s ease;
+  filter: brightness(.9) saturate(1.06);
+}
+.realm-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(12,10,9,.06) 28%, rgba(16,13,10,.82) 86%, #16120e 100%);
+}
+.realm-wash {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(100% 90% at 50% 85%, var(--tint), transparent 72%);
+  opacity: 0; transition: opacity .26s ease;
+}
+.realm-card .crest {
+  position: relative; z-index: 3; width: 58px; height: 70px; margin: -38px auto 6px; display: block;
+  filter: drop-shadow(0 5px 14px rgba(0,0,0,.85));
+  transition: transform .25s ease, filter .25s ease;
+}
+.realm-body {
+  position: relative; z-index: 3; padding: 2px 20px 24px;
+  display: flex; flex-direction: column; align-items: center; flex: 1;
+  transition: background .26s ease;
+}
+.realm-card h3 {
+  font-size: 1.45rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0;
+  transition: color .2s ease, text-shadow .2s ease;
+}
+.realm-motto {
+  font-family: var(--display); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted); margin: 4px 0 10px;
+}
+.realm-card p {
+  color: var(--parch); margin: 0; font-size: 1.08rem; font-style: italic; line-height: 1.45;
+}
+.realm-pledge {
+  margin-top: 14px; padding: 6px 14px; border-radius: 999px;
+  font-family: var(--display); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.14); color: var(--soft); background: rgba(12,10,9,.55);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.realm-card:hover, .realm-card[data-picked="1"] {
+  transform: translateY(-6px);
+  border-color: var(--home);
+  box-shadow: 0 0 0 1px var(--home), 0 0 34px var(--glow), 0 20px 42px rgba(0,0,0,.68);
+}
+.realm-card:hover::before, .realm-card[data-picked="1"]::before { opacity: 1; background: var(--home); }
+.realm-card:hover .realm-art img, .realm-card[data-picked="1"] .realm-art img { transform: scale(1.06); filter: brightness(1.02) saturate(1.2); }
+.realm-card:hover .realm-wash, .realm-card[data-picked="1"] .realm-wash { opacity: 1; }
+.realm-card:hover .realm-body, .realm-card[data-picked="1"] .realm-body { background: linear-gradient(180deg, transparent, var(--tint)); }
+.realm-card:hover .crest, .realm-card[data-picked="1"] .crest { transform: scale(1.09); filter: drop-shadow(0 0 14px var(--glow)); }
+.realm-card:hover h3, .realm-card[data-picked="1"] h3 { color: #fff; text-shadow: 0 0 18px var(--glow); }
+.realm-card:hover .realm-pledge, .realm-card[data-picked="1"] .realm-pledge {
+  background: var(--home); border-color: rgba(255,255,255,.35); color: #fff;
+  box-shadow: 0 0 16px var(--glow); text-decoration: none;
+}
+.realm-card.hib:hover .realm-pledge, .realm-card.hib[data-picked="1"] .realm-pledge { color: #051c0d; }
+
+/* Illustrated Pillars ("What Sleepy Hallows Is") */
+.pillars {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px;
+}
+.pillar {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 12px; border: 1px solid rgba(201,164,76,.28);
+  background: linear-gradient(180deg, rgba(26,21,17,.94), rgba(16,13,10,.96));
+  box-shadow: 0 14px 34px rgba(0,0,0,.5);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .25s ease;
+}
+.pillar:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230,200,120,.65);
+  box-shadow: 0 18px 40px rgba(0,0,0,.62), 0 0 24px rgba(201,164,76,.18);
+}
+.pillar-art {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #0e0c0a;
+}
+.pillar-art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .48s ease, filter .3s ease;
+  filter: brightness(.92) saturate(1.06);
+}
+.pillar:hover .pillar-art img { transform: scale(1.05); filter: brightness(1.02) saturate(1.14); }
+.pillar-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(18,14,11,.94) 100%);
+}
+.pillar-tag {
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  padding: 4px 10px; border-radius: 999px;
+  font-family: var(--display); font-size: .64rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold2); background: rgba(12,10,9,.78); border: 1px solid rgba(201,164,76,.45);
+  backdrop-filter: blur(4px);
+}
+.pillar-body { padding: 14px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+.pillar h3 {
+  font-size: 1.28rem; color: var(--gold2); letter-spacing: .06em; margin: 0 0 8px;
+}
+.pillar p {
+  margin: 0; color: var(--parch); font-size: 1.06rem; line-height: 1.5;
+}
+
+/* Upgraded Bottom Alpha 3 Callout Panel */
+.panel.alpha-live {
+  max-width: 960px; margin: 44px auto 0; padding: 42px 34px;
+  border-radius: 12px; border: 1px solid rgba(201,164,76,.52);
+  background:
+    radial-gradient(110% 130% at 50% 0%, rgba(66,224,122,.11), transparent 55%),
+    radial-gradient(100% 120% at 50% 100%, rgba(201,164,76,.11), transparent 60%),
+    rgba(19,16,13,.93);
+  box-shadow: 0 22px 54px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,164,76,.14);
+}
+.panel.alpha-live .live-badge {
+  display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px;
+  padding: 6px 16px; border-radius: 999px;
+  font-family: var(--display); font-size: .76rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+  color: #9ef2bc; border: 1px solid rgba(66,224,122,.45); background: rgba(20,122,56,.2);
+}
+.panel.alpha-live p { max-width: 660px; }
+.panel.alpha-live .patreon-sub {
+  margin-top: 20px; font-size: .98rem; color: var(--muted); font-style: italic;
+}
+.panel.alpha-live .patreon-sub a {
+  color: var(--gold2); font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+
+.section-h { margin-top: 52px; }
+.dev-news .section-h { margin-top: 36px; }
+
+@media (max-width: 860px) {
+  .realms-illu, .pillars { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+  .poll-banner { padding: 18px; }
+}
