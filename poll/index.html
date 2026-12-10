@@ -3,74 +3,487 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Realm poll - Sleepy Hallows</title>
-<meta name="description" content="Members' weighted vote: which realm should get a new class first?">
+<title>Realm Poll &mdash; Sleepy Hallows</title>
+<meta name="description" content="Members' weighted vote: which realm should get a new class first in Sleepy Hallows?">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
 <style>
-  :root { color-scheme: dark; --bg:#0c0b10; --panel:#16141d; --ink:#e9e6f0; --muted:#a39fb4; --accent:#8b6fc7; --line:#2a2733; --ok:#5ec27a; --bad:#e06b6b; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;
-         display:flex; min-height:100vh; align-items:flex-start; justify-content:center; padding:48px 24px; }
-  main { max-width:640px; width:100%; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; }
-  h1 { font-size:1.5rem; margin:.1em 0 .4em; }
-  .sub { color:var(--muted); margin:0 0 1.2em; }
-  .opts { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); }
-  .opt { position:relative; border:1px solid var(--line); border-radius:12px; padding:18px 14px; background:#12101a;
-         color:var(--ink); font:inherit; font-weight:700; cursor:pointer; text-align:center; transition:border-color .15s, transform .1s; }
-  .opt small { display:block; font-weight:400; color:var(--muted); margin-top:6px; font-size:.82rem; }
-  .opt:hover:not(:disabled) { border-color:var(--accent); transform:translateY(-1px); }
-  .opt[data-sel="1"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
-  .opt[data-mine="1"] { border-color:var(--ok); }
-  .opt[data-mine="1"]::after { content:"your vote"; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-         background:var(--ok); color:#04170b; font-size:.68rem; font-weight:700; border-radius:999px; padding:1px 8px; }
-  .opt:disabled { opacity:.55; cursor:default; }
-  .weigh { color:var(--muted); font-size:.9rem; margin:.9em 0 0; }
-  .submitrow { display:flex; justify-content:center; margin-top:14px; }
-  .weigh b { color:var(--ink); }
-  .gate { margin-top:1.6em; padding-top:1.4em; border-top:1px solid var(--line); }
-  button.cta { background:var(--accent); color:#fff; border:0; border-radius:9px; padding:12px 20px; font:inherit;
-               font-weight:600; cursor:pointer; }
-  button.cta:disabled { opacity:.5; cursor:default; }
-  .msg { margin-top:1rem; font-size:.92rem; color:var(--muted); }
-  .bad { color:var(--bad); } .ok { color:var(--ok); }
-  .results { margin-top:1.8em; }
-  .bar { margin:.55em 0; }
-  .bar .row { display:flex; justify-content:space-between; font-size:.9rem; margin-bottom:3px; }
-  .bar .track { height:10px; background:#0f0e15; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
-  .bar .fill { height:100%; background:var(--accent); width:0; transition:width .4s; }
-  .bar .fill.alb { background:#a03b3b; } .bar .fill.hib { background:#2f7d4f; } .bar .fill.mid { background:#3b5fa0; }
-  .foot { color:var(--muted); font-size:.8rem; margin-top:1.4em; }
-  .hidden { display:none !important; }
-  @media (max-width: 560px) { .opts { grid-template-columns:1fr; } }
+  :root {
+    --alb-home: #e24a44; --alb-deep: #7f1d1d; --alb-glow: rgba(226, 74, 68, .55); --alb-tint: rgba(226, 74, 68, .22); --alb-soft: #f5a6a2;
+    --hib-home: #3fcf72; --hib-deep: #175c32; --hib-glow: rgba(63, 207, 114, .50); --hib-tint: rgba(63, 207, 114, .20); --hib-soft: #9ce8b6;
+    --mid-home: #4a96f0; --mid-deep: #1a467d; --mid-glow: rgba(74, 150, 240, .55); --mid-tint: rgba(74, 150, 240, .22); --mid-soft: #a6cdf9;
+    --ok: #5ec27a; --bad: #ee7b77;
+  }
+
+  .poll-wrap { max-width: 1080px; margin: 0 auto; padding-block: 36px 56px; }
+
+  /* Hero Header */
+  .poll-hero { text-align: center; max-width: 780px; margin: 0 auto 28px; }
+  .poll-eyebrow {
+    font-family: var(--display); font-size: .82rem; letter-spacing: .34em; text-transform: uppercase;
+    color: var(--gold2); margin: 0 0 10px;
+  }
+  .poll-hero h1 {
+    font-size: clamp(1.85rem, 4.2vw, 2.85rem); line-height: 1.14; color: var(--parch);
+    text-shadow: 0 4px 28px rgba(0, 0, 0, .75); margin: 0;
+  }
+  .poll-sub {
+    color: var(--muted); font-style: italic; font-size: 1.22rem; margin: 12px auto 0; max-width: 620px; line-height: 1.45;
+  }
+  .ornament {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    max-width: 340px; margin: 18px auto 0; color: var(--gold);
+  }
+  .ornament::before, .ornament::after {
+    content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--gold)); opacity: .55;
+  }
+  .ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .ornament svg { width: 16px; height: 16px; flex: 0 0 auto; opacity: .9; }
+
+  /* Main Voting Hall Frame */
+  .hall {
+    position: relative;
+    border: 1px solid rgba(201, 164, 76, .35);
+    border-radius: 14px;
+    padding: 30px 28px 32px;
+    background:
+      radial-gradient(110% 80% at 50% 0%, rgba(201, 164, 76, .08), transparent 58%),
+      linear-gradient(180deg, rgba(24, 20, 16, .92), rgba(14, 12, 10, .95));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(201, 164, 76, .1);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Voter Status Strip */
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 12px 18px; margin-bottom: 24px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(12, 10, 9, .62);
+  }
+  .weigh { margin: 0; color: var(--parch); font-size: 1.06rem; line-height: 1.45; }
+  .weigh b { color: var(--gold2); font-weight: 600; }
+  .tier-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 13px; border-radius: 999px;
+    font-family: var(--display); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    border: 1px solid rgba(201, 164, 76, .45);
+    background: linear-gradient(180deg, rgba(201, 164, 76, .2), rgba(201, 164, 76, .07));
+    color: var(--gold2);
+    white-space: nowrap;
+  }
+  .tier-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 8px var(--gold2); }
+
+  /* 3 Illustrative Realm Cards */
+  .opts { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+
+  .opt {
+    --home: var(--gold); --deep: #5e4718; --glow: rgba(201, 164, 76, .4); --tint: rgba(201, 164, 76, .16); --soft: var(--gold2);
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 0; border-radius: 14px; overflow: hidden;
+    border: 2px solid var(--line);
+    background: linear-gradient(180deg, #1b1612, #120f0c);
+    color: var(--ink); font: inherit; text-align: center;
+    cursor: pointer;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .25s ease, opacity .22s ease, filter .22s ease;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .48);
+  }
+  .opt[data-realm="albion"] {
+    --home: var(--alb-home); --deep: var(--alb-deep); --glow: var(--alb-glow); --tint: var(--alb-tint); --soft: var(--alb-soft);
+  }
+  .opt[data-realm="hibernia"] {
+    --home: var(--hib-home); --deep: var(--hib-deep); --glow: var(--hib-glow); --tint: var(--hib-tint); --soft: var(--hib-soft);
+  }
+  .opt[data-realm="midgard"] {
+    --home: var(--mid-home); --deep: var(--mid-deep); --glow: var(--mid-glow); --tint: var(--mid-tint); --soft: var(--mid-soft);
+  }
+
+  /* Top realm accent bar */
+  .opt::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 4;
+    background: linear-gradient(90deg, transparent, var(--home), transparent);
+    opacity: .6; transition: opacity .22s ease, height .22s ease;
+  }
+
+  /* Artwork frame */
+  .opt-art {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+    background: #0f0d0b;
+  }
+  .opt-art img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .45s ease, filter .3s ease;
+    filter: brightness(.88) saturate(1.04);
+  }
+  .opt-art::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12, 10, 9, .08) 25%, rgba(16, 13, 10, .82) 86%, #16120e 100%);
+    transition: background .25s ease;
+  }
+
+  /* Subtle realm color wash when hovered or selected */
+  .opt-wash {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(100% 90% at 50% 85%, var(--tint), transparent 72%);
+    opacity: 0; transition: opacity .25s ease;
+  }
+
+  /* Floating heraldic crest over seam */
+  .opt-crest {
+    position: relative; z-index: 3;
+    width: 54px; height: 64px; margin: -34px auto 4px;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .85));
+    transition: transform .25s ease, filter .25s ease;
+  }
+
+  .opt-body {
+    position: relative; z-index: 3;
+    padding: 2px 16px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    flex: 1;
+    transition: background .25s ease;
+  }
+  .opt-title {
+    font-family: var(--display); font-weight: 700; font-size: 1.12rem; letter-spacing: .04em;
+    color: var(--parch); transition: color .2s ease;
+  }
+  .opt-sub {
+    font-family: var(--display); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--soft); opacity: .9;
+  }
+  .opt-lore {
+    font-size: .95rem; font-style: italic; color: var(--muted); margin: 5px 0 0; line-height: 1.35;
+  }
+
+  /* Status ribbon badge (Selected / Your Vote) */
+  .opt-badge {
+    position: absolute; top: 12px; right: 12px; z-index: 5;
+    padding: 4px 11px; border-radius: 999px;
+    font-family: var(--display); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    background: rgba(12, 10, 9, .82); color: var(--soft);
+    border: 1px solid var(--home);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .55);
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity .2s ease, transform .2s ease, background .2s ease, color .2s ease;
+    pointer-events: none;
+  }
+
+  /* Hover state (home color highlight) */
+  .opt:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--home);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .62), 0 0 24px var(--glow);
+  }
+  .opt:hover:not(:disabled)::before { opacity: 1; }
+  .opt:hover:not(:disabled) .opt-art img { transform: scale(1.05); filter: brightness(.98) saturate(1.15); }
+  .opt:hover:not(:disabled) .opt-wash { opacity: .75; }
+  .opt:hover:not(:disabled) .opt-crest { transform: scale(1.07); filter: drop-shadow(0 0 12px var(--glow)); }
+  .opt:hover:not(:disabled) .opt-title { color: #fff; }
+
+  /* Active selection state — bold home-color highlight! */
+  .opts[data-has-sel="1"] .opt:not([data-sel="1"]):not([data-mine="1"]) {
+    opacity: .72;
+  }
+  .opts[data-has-sel="1"] .opt:not([data-sel="1"]):not([data-mine="1"]):hover:not(:disabled) {
+    opacity: 1;
+  }
+  .opt[data-sel="1"] {
+    transform: translateY(-5px);
+    border-color: var(--home);
+    box-shadow:
+      0 0 0 2px var(--home),
+      0 0 38px var(--glow),
+      0 18px 36px rgba(0, 0, 0, .68);
+    background: linear-gradient(180deg, #1d1713 55%, var(--deep) 140%);
+  }
+  .opt[data-sel="1"]::before { opacity: 1; height: 5px; background: var(--home); }
+  .opt[data-sel="1"] .opt-art img { transform: scale(1.05); filter: brightness(1.03) saturate(1.22); }
+  .opt[data-sel="1"] .opt-wash { opacity: 1; }
+  .opt[data-sel="1"] .opt-body {
+    background: linear-gradient(180deg, transparent, var(--tint));
+  }
+  .opt[data-sel="1"] .opt-crest {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 14px var(--glow)) drop-shadow(0 4px 10px rgba(0, 0, 0, .8));
+  }
+  .opt[data-sel="1"] .opt-title { color: #fff; text-shadow: 0 0 16px var(--glow); }
+  .opt[data-sel="1"] .opt-badge {
+    opacity: 1; transform: translateY(0);
+    background: var(--home); color: #fff; border-color: rgba(255, 255, 255, .35);
+    box-shadow: 0 0 16px var(--glow);
+  }
+
+  /* Recorded vote state */
+  .opt[data-mine="1"] {
+    border-color: var(--home);
+    box-shadow: 0 0 0 1px var(--home), 0 0 24px var(--glow), 0 14px 30px rgba(0, 0, 0, .6);
+  }
+  .opt[data-mine="1"] .opt-badge {
+    opacity: 1; transform: translateY(0);
+    background: var(--home); color: #fff; border-color: rgba(255, 255, 255, .4);
+    box-shadow: 0 0 14px var(--glow);
+  }
+
+  .opt:disabled { cursor: default; }
+  .opt:disabled:not([data-mine="1"]):not([data-sel="1"]) { filter: saturate(.78); opacity: .78; }
+  .opt:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+
+  /* Submit Action Row */
+  .submitrow { display: flex; justify-content: center; margin-top: 24px; }
+  button.cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 32px; border-radius: 8px;
+    font-family: var(--display); font-size: .95rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    border: 1px solid var(--gold2);
+    background: linear-gradient(180deg, var(--gold2), var(--gold));
+    color: #191206;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 18px rgba(201, 164, 76, .25);
+    transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+  }
+  button.cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .55), 0 0 26px rgba(230, 200, 120, .45);
+  }
+  button.cta:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+
+  /* Realm-colored submit CTA when a realm is actively chosen */
+  button.cta[data-realm="albion"]:not(:disabled) {
+    background: linear-gradient(180deg, #ee5e58, #b52c26);
+    border-color: #f79b97; color: #fff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 26px var(--alb-glow);
+  }
+  button.cta[data-realm="hibernia"]:not(:disabled) {
+    background: linear-gradient(180deg, #4ad97c, #248a49);
+    border-color: #9ce8b6; color: #061c0e;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 26px var(--hib-glow);
+  }
+  button.cta[data-realm="midgard"]:not(:disabled) {
+    background: linear-gradient(180deg, #5da4f5, #2962ad);
+    border-color: #a6cdf9; color: #fff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 26px var(--mid-glow);
+  }
+
+  /* Discord Sign-in Gate */
+  .gate {
+    margin-top: 26px; padding: 22px 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 164, 76, .28);
+    background: radial-gradient(90% 120% at 50% 0%, rgba(88, 101, 242, .14), transparent 70%), rgba(12, 10, 9, .72);
+    text-align: center;
+  }
+  .msg { margin: 0 0 14px; font-size: 1.08rem; color: var(--parch); }
+  .msg.bad { color: var(--bad); }
+  .msg.ok { color: var(--ok); }
+  button.discord-btn {
+    background: linear-gradient(180deg, #6875f5, #4e5ad8);
+    border-color: #8f99ff; color: #fff;
+    box-shadow: 0 8px 22px rgba(88, 101, 242, .35);
+  }
+  button.discord-btn:hover:not(:disabled) {
+    box-shadow: 0 12px 28px rgba(88, 101, 242, .52);
+  }
+  button.discord-btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+  /* Live Results Standings */
+  .results {
+    margin-top: 28px; padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .results-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .results-head h2 {
+    font-family: var(--display); font-size: 1.25rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold2); margin: 0;
+  }
+  .results-total {
+    font-family: var(--display); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  .bar { margin: 14px 0; }
+  .bar .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 1.04rem; margin-bottom: 6px;
+  }
+  .bar .rname {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--display); font-weight: 600; font-size: .96rem; letter-spacing: .04em; color: var(--parch);
+  }
+  .bar .rswatch { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .bar .rswatch.alb { background: var(--alb-home); box-shadow: 0 0 8px var(--alb-glow); }
+  .bar .rswatch.hib { background: var(--hib-home); box-shadow: 0 0 8px var(--hib-glow); }
+  .bar .rswatch.mid { background: var(--mid-home); box-shadow: 0 0 8px var(--mid-glow); }
+  .bar .rstat { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .98rem; }
+  .bar .rstat b { color: var(--ink); }
+  .bar .track {
+    height: 13px; background: rgba(10, 9, 8, .9);
+    border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+  }
+  .bar .fill { height: 100%; width: 0; border-radius: 999px; transition: width .55s cubic-bezier(.22, 1, .36, 1); }
+  .bar .fill.alb { background: linear-gradient(90deg, #91231f, var(--alb-home)); box-shadow: 0 0 12px var(--alb-glow); }
+  .bar .fill.hib { background: linear-gradient(90deg, #1b6938, var(--hib-home)); box-shadow: 0 0 12px var(--hib-glow); }
+  .bar .fill.mid { background: linear-gradient(90deg, #1f4f8e, var(--mid-home)); box-shadow: 0 0 12px var(--mid-glow); }
+
+  /* Ballot Weight Legend */
+  .tiers-box {
+    margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .tiers-label {
+    font-family: var(--display); font-size: .74rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 12px;
+  }
+  .tiers-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .tchip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(12, 10, 9, .55);
+    font-family: var(--display); font-size: .75rem; letter-spacing: .08em; color: var(--muted);
+    transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .tchip b { color: var(--parch); font-weight: 700; }
+  .tchip[data-active="1"] {
+    border-color: var(--gold2);
+    background: linear-gradient(180deg, rgba(230, 200, 120, .22), rgba(201, 164, 76, .08));
+    color: var(--gold2);
+    box-shadow: 0 0 14px rgba(201, 164, 76, .28);
+  }
+  .tchip[data-active="1"] b { color: #fff; }
+
+  .elig-note {
+    margin: 14px 0 0; color: var(--muted); font-size: .92rem; font-style: italic;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 820px) {
+    .opts { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+    .hall { padding: 22px 16px 24px; }
+    .status-bar { flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="card">
-    <h1 id="q">Which realm would you like to see have a new class first?</h1>
-    <p class="sub">One ballot per Discord account. Your tier sets how heavy it lands.</p>
+<header class="nav gut">
+  <a class="brand" href="/">Sleepy&nbsp;Hallows</a>
+  <nav>
+    <a href="/">Realms</a>
+    <a href="/herald/">Herald</a>
+    <a href="/chronicle/">Chronicle</a>
+    <a href="/enter/">Enter</a>
+    <a class="on" href="/poll/">Poll</a>
+    <a class="discord" href="https://discord.gg/sleepyhallows">Discord</a>
+  </nav>
+</header>
 
-    <div class="opts" id="opts">
-      <button class="opt" data-realm="albion" disabled>The realm of Arthur<small>Albion</small></button>
-      <button class="opt" data-realm="hibernia" disabled>The realm of Mordred<small>Hibernia</small></button>
-      <button class="opt" data-realm="midgard" disabled>The realm of Morgana<small>Midgard</small></button>
+<main class="poll-wrap gut">
+  <section class="poll-hero">
+    <p class="poll-eyebrow">Realm Council Ballot</p>
+    <h1 id="q">Which realm would you like to see have a new class first?</h1>
+    <p class="poll-sub">One ballot per Discord account. Choose your banner &mdash; your Patreon Discord tier sets how heavy your ballot lands.</p>
+    <div class="ornament" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg>
+    </div>
+  </section>
+
+  <section class="hall">
+    <div class="status-bar">
+      <p class="weigh" id="weigh">Sign in with Discord below to pledge your realm.</p>
+      <span class="tier-pill hidden" id="tierPill"><span class="dot"></span><span id="tierPillText">1 Vote</span></span>
     </div>
 
-    <div class="submitrow"><button class="cta hidden" id="submit" disabled>Submit vote</button></div>
+    <div class="opts" id="opts" data-has-sel="0">
+      <button type="button" class="opt" data-realm="albion" disabled>
+        <span class="opt-badge" data-badge>Selected</span>
+        <div class="opt-art">
+          <img src="/poll/img/albion.jpg" alt="Albion — crimson-bannered Arthurian citadel at dusk" loading="eager">
+          <div class="opt-wash"></div>
+        </div>
+        <svg class="opt-crest" viewBox="0 0 56 68" aria-hidden="true">
+          <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#1e1010" stroke="#e24a44" stroke-width="2.4"/>
+          <path d="M28 16 v22 M18 26 h20" stroke="#f5a6a2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="opt-body">
+          <span class="opt-title">The Realm of Arthur</span>
+          <span class="opt-sub">Albion</span>
+          <p class="opt-lore">Knights of the Round Table and the crimson banners of Camelot.</p>
+        </div>
+      </button>
 
-    <p class="weigh" id="weigh">You can vote once you're signed in.</p>
+      <button type="button" class="opt" data-realm="hibernia" disabled>
+        <span class="opt-badge" data-badge>Selected</span>
+        <div class="opt-art">
+          <img src="/poll/img/hibernia.jpg" alt="Hibernia — ancient mossy Celtic stone arches and emerald fae-light" loading="eager">
+          <div class="opt-wash"></div>
+        </div>
+        <svg class="opt-crest" viewBox="0 0 56 68" aria-hidden="true">
+          <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#0f1d13" stroke="#3fcf72" stroke-width="2.4"/>
+          <path d="M28 18 a7 7 0 1 0 .01 0 M28 25 v15" stroke="#9ce8b6" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="opt-body">
+          <span class="opt-title">The Realm of Mordred</span>
+          <span class="opt-sub">Hibernia</span>
+          <p class="opt-lore">The Celts, the ancient standing stones, and the emerald grove.</p>
+        </div>
+      </button>
+
+      <button type="button" class="opt" data-realm="midgard" disabled>
+        <span class="opt-badge" data-badge>Selected</span>
+        <div class="opt-art">
+          <img src="/poll/img/midgard.jpg" alt="Midgard — frostbound Nordic mountain fortress and sapphire runestones" loading="eager">
+          <div class="opt-wash"></div>
+        </div>
+        <svg class="opt-crest" viewBox="0 0 56 68" aria-hidden="true">
+          <path d="M28 2 L52 9 V34 C52 50 41 60 28 65 C15 60 4 50 4 34 V9 Z" fill="#0e1624" stroke="#4a96f0" stroke-width="2.4"/>
+          <path d="M28 14 v26 M20 20 h16 M23 20 v-5 h10 v5" stroke="#a6cdf9" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="opt-body">
+          <span class="opt-title">The Realm of Morgana</span>
+          <span class="opt-sub">Midgard</span>
+          <p class="opt-lore">The warriors of the frozen North and the sapphire rune-forged halls.</p>
+        </div>
+      </button>
+    </div>
+
+    <div class="submitrow">
+      <button type="button" class="cta hidden" id="submit" disabled>Submit vote</button>
+    </div>
 
     <div class="gate" id="gate">
-      <p class="msg" id="msg">Sign in with the Discord account that's in our server.</p>
-      <button class="cta" id="login">Sign in with Discord</button>
+      <p class="msg" id="msg">Sign in with the Discord account that's in our server to cast your ballot.</p>
+      <button type="button" class="cta discord-btn" id="login">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+        </svg>
+        Sign in with Discord
+      </button>
     </div>
 
     <div class="results hidden" id="results"></div>
 
-    <p class="foot">Voting is open to Sleepy Hallows Discord members who have logged into the game.<br>
-      Free ballot = 1 vote. Memberships weigh it up: Fan 2, Mega-fan 3, Advocate 4, Backer 5, Founder 6.</p>
-  </div>
+    <div class="tiers-box">
+      <p class="tiers-label">Ballot Weight by Membership</p>
+      <div class="tiers-grid" id="tiersGrid">
+        <span class="tchip" data-tier="free">Free <b>&times;1</b></span>
+        <span class="tchip" data-tier="fan">Fan <b>&times;2</b></span>
+        <span class="tchip" data-tier="mega-fan">Mega-fan <b>&times;3</b></span>
+        <span class="tchip" data-tier="advocate">Advocate <b>&times;4</b></span>
+        <span class="tchip" data-tier="backer">Backer <b>&times;5</b></span>
+        <span class="tchip" data-tier="founder">Founder <b>&times;6</b></span>
+      </div>
+      <p class="elig-note">Open to Sleepy Hallows Discord members who have logged into the game through the launcher.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="foot gut">Sleepy Hallows &middot; a Dark Age of Camelot freeshard in Unreal Engine</footer>
+
+<script type="module" src="/app.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/+esm";
 const SUPABASE_URL = "https://cltsqinfyjdxlfdxhuts.supabase.co";
@@ -82,7 +495,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "p
 const $ = (id) => document.getElementById(id);
 const optsEl = $("opts");
 const submitEl = $("submit");
-const LABELS = { albion: "The realm of Arthur", hibernia: "The realm of Mordred", midgard: "The realm of Morgana" };
+const LABELS = { albion: "The Realm of Arthur", hibernia: "The Realm of Mordred", midgard: "The Realm of Morgana" };
+const SHORT = { albion: "Albion", hibernia: "Hibernia", midgard: "Midgard" };
 
 function readStoredToken() {
   try { return localStorage.getItem("sh_poll_tok") || sessionStorage.getItem("sh_poll_tok") || null; }
@@ -112,7 +526,7 @@ async function api(action, extra, token) {
       body: JSON.stringify({ action, slug: SLUG, providerToken, ...(extra || {}) }),
     });
     return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
-  } catch (e) {
+  } catch {
     return { ok: false, status: 0, data: { error: "network", message: "Could not reach the poll service. Check your connection and try again." } };
   }
 }
@@ -123,9 +537,25 @@ function setMsg(text, cls) {
   el.className = cls ? "msg " + cls : "msg";
 }
 
+function highlightTier(tier, weight) {
+  const pill = $("tierPill");
+  const pillText = $("tierPillText");
+  if (weight) {
+    pillText.textContent = (tier ? tier + " \u00b7 " : "Free \u00b7 ") + weight + (weight === 1 ? " Vote" : " Votes");
+    pill.classList.remove("hidden");
+  } else {
+    pill.classList.add("hidden");
+  }
+  const activeKey = tier ? tier.toLowerCase() : (weight ? "free" : "");
+  for (const chip of $("tiersGrid").querySelectorAll(".tchip")) {
+    chip.dataset.active = chip.dataset.tier === activeKey ? "1" : "0";
+  }
+}
+
 function setWeighStatus(weight, tier, voteRealm, open) {
   const el = $("weigh");
   el.replaceChildren();
+  highlightTier(tier, weight);
   const tierLabel = tier ? tier + " (" + weight + " votes)" : weight + (weight === 1 ? " vote" : " votes");
   if (!open) {
     if (voteRealm) {
@@ -142,13 +572,13 @@ function setWeighStatus(weight, tier, voteRealm, open) {
   if (voteRealm) {
     el.append("Your ballot weighs ");
     const b1 = document.createElement("b"); b1.textContent = String(weight) + (tier ? " (" + tier + ")" : ""); el.append(b1);
-    el.append(" and is on ");
+    el.append(" and stands with ");
     const b2 = document.createElement("b"); b2.textContent = LABELS[voteRealm] || voteRealm; el.append(b2);
     el.append(". Pick another realm and submit to move it.");
   } else {
-    el.append("You are signed in as ");
+    el.append("Signed in as ");
     const b1 = document.createElement("b"); b1.textContent = tierLabel; el.append(b1);
-    el.append(". Pick a realm, then submit your vote.");
+    el.append(". Choose a realm banner below, then submit your vote.");
   }
 }
 
@@ -157,16 +587,36 @@ function renderResults(rows, total) {
   if (!rows || (!hasVote && pollOpen)) { box.classList.add("hidden"); return; }
   const cls = { albion: "alb", hibernia: "hib", midgard: "mid" };
   box.replaceChildren();
+
+  const head = document.createElement("div");
+  head.className = "results-head";
+  const h2 = document.createElement("h2");
+  h2.textContent = "Current Standings";
+  const tot = document.createElement("span");
+  tot.className = "results-total";
+  tot.textContent = total + (total === 1 ? " total vote" : " total votes");
+  head.append(h2, tot);
+  box.append(head);
+
   for (const r of rows) {
     const pct = total > 0 ? Math.round((r.weight / total) * 100) : 0;
     const div = document.createElement("div");
     div.className = "bar";
     const row = document.createElement("div");
     row.className = "row";
+
     const left = document.createElement("span");
-    left.textContent = LABELS[r.realm] || r.realm;
+    left.className = "rname";
+    const sw = document.createElement("span");
+    sw.className = "rswatch " + (cls[r.realm] || "");
+    left.append(sw, (LABELS[r.realm] || r.realm) + " (" + (SHORT[r.realm] || r.realm) + ")");
+
     const right = document.createElement("span");
-    right.textContent = r.weight + (r.weight === 1 ? " vote" : " votes") + " (" + pct + "%)";
+    right.className = "rstat";
+    const b = document.createElement("b");
+    b.textContent = String(r.weight);
+    right.append(b, (r.weight === 1 ? " vote" : " votes") + " \u00b7 " + pct + "%");
+
     row.append(left, right);
     const track = document.createElement("div");
     track.className = "track";
@@ -180,20 +630,43 @@ function renderResults(rows, total) {
   box.classList.remove("hidden");
 }
 
+function refreshCardBadges() {
+  optsEl.dataset.hasSel = selected ? "1" : "0";
+  for (const b of optsEl.querySelectorAll(".opt")) {
+    const isMine = b.dataset.realm === mineRealm;
+    const isSel = b.dataset.realm === selected;
+    b.dataset.mine = isMine ? "1" : "0";
+    b.dataset.sel = isSel ? "1" : "0";
+    const badge = b.querySelector("[data-badge]");
+    if (badge) {
+      if (isMine && (!selected || isSel)) badge.textContent = "\u2713 Your Vote";
+      else if (isSel) badge.textContent = "Selected";
+      else if (isMine) badge.textContent = "\u2713 Your Vote";
+    }
+  }
+}
+
 function setMine(realm) {
   mineRealm = realm;
   hasVote = !!realm;
-  for (const b of optsEl.querySelectorAll(".opt")) b.dataset.mine = b.dataset.realm === realm ? "1" : "0";
+  refreshCardBadges();
 }
 
 function updateSubmit() {
-  submitEl.disabled = !pollOpen || !selected || selected === mineRealm;
-  submitEl.textContent = hasVote ? "Move my vote" : "Submit vote";
+  const ready = pollOpen && !!selected && selected !== mineRealm;
+  submitEl.disabled = !ready;
+  if (ready && selected) {
+    submitEl.dataset.realm = selected;
+    submitEl.textContent = (hasVote ? "Move vote to " : "Cast vote for ") + (SHORT[selected] || selected);
+  } else {
+    delete submitEl.dataset.realm;
+    submitEl.textContent = hasVote ? "Select another realm to move vote" : "Select a realm to vote";
+  }
 }
 
 function setSelected(realm) {
   selected = realm;
-  for (const b of optsEl.querySelectorAll(".opt")) b.dataset.sel = b.dataset.realm === realm ? "1" : "0";
+  refreshCardBadges();
   updateSubmit();
 }
 
@@ -218,8 +691,6 @@ async function callAuthed(action, extra, authToken) {
   let tok = await getValidToken(authToken);
   if (!tok) return { ok: false, status: 401, data: { error: "auth", message: "Your sign-in expired. Sign in with Discord again." } };
   let r = await api(action, extra, tok);
-  // If Supabase returned 401 (e.g. stale access token), refresh once before failing.
-  // Skip refresh if the Edge Function gateway itself rejected asymmetric JWTs.
   if (r.status === 401 && r.data?.code !== "UNAUTHORIZED_ASYMMETRIC_JWT") {
     const { data: refreshed } = await supabase.auth.refreshSession().catch(() => ({ data: {} }));
     if (refreshed?.session?.access_token && refreshed.session.access_token !== tok) {
@@ -242,6 +713,7 @@ async function load(authToken) {
   if (!r.ok) {
     enableOptions(false);
     submitEl.classList.add("hidden");
+    highlightTier(null, 0);
     if (d.code === "UNAUTHORIZED_ASYMMETRIC_JWT") {
       showGate("Poll service configuration error (Edge Function JWT verification needs to be disabled). Please notify staff.", true);
     } else if (r.status === 401) {
@@ -270,6 +742,7 @@ async function load(authToken) {
   } else if (d.me && d.me.error) {
     enableOptions(false);
     submitEl.classList.add("hidden");
+    highlightTier(null, 0);
     if (d.me.error === "provider" || d.me.error === "auth") {
       saveStoredToken(null);
       providerToken = null;
@@ -279,6 +752,7 @@ async function load(authToken) {
   } else {
     enableOptions(false);
     submitEl.classList.add("hidden");
+    highlightTier(null, 0);
     showGate("Sign in with Discord to vote.", false);
   }
 }
@@ -298,7 +772,8 @@ submitEl.addEventListener("click", async () => {
   if (!session) {
     enableOptions(false);
     submitEl.classList.add("hidden");
-    $("weigh").textContent = "You can vote once you're signed in.";
+    highlightTier(null, 0);
+    $("weigh").textContent = "Sign in with Discord below to pledge your realm.";
     showGate("Your sign-in expired. Sign in with Discord again.", true);
     return;
   }
@@ -352,7 +827,6 @@ $("login").addEventListener("click", async () => {
     showGate("Discord sign-in failed: " + oauthErr, true);
     return;
   }
-  // On return from Discord OAuth, supabase-js completes the PKCE exchange during initialization.
   const { data: { session }, error: sessErr } = await supabase.auth.getSession();
   if (session && session.provider_token) {
     providerToken = session.provider_token;
