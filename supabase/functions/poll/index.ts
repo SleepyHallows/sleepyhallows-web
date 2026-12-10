@@ -149,7 +149,7 @@ async function route(req: Request): Promise<Response> {
   if (action === "vote") {
     if (!user) return json(401, { error: "auth", message: "Sign in with Discord first." });
     const realm = String(body.realm ?? "");
-    if (!REALMS.includes(realm)) return json(400, { error: "realm", message: "Pick Albion, Hibernia or Midgard." });
+    if (!REALMS.includes(realm)) return json(400, { error: "realm", message: "Pick one of the three realms." });
     if (!isOpen(poll)) return json(403, { error: "closed", message: "This poll has closed." });
 
     const providerToken = String(body.providerToken ?? "");

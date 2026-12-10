@@ -19,11 +19,13 @@
          color:var(--ink); font:inherit; font-weight:700; cursor:pointer; text-align:center; transition:border-color .15s, transform .1s; }
   .opt small { display:block; font-weight:400; color:var(--muted); margin-top:6px; font-size:.82rem; }
   .opt:hover:not(:disabled) { border-color:var(--accent); transform:translateY(-1px); }
+  .opt[data-sel="1"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
   .opt[data-mine="1"] { border-color:var(--ok); }
   .opt[data-mine="1"]::after { content:"your vote"; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
          background:var(--ok); color:#04170b; font-size:.68rem; font-weight:700; border-radius:999px; padding:1px 8px; }
   .opt:disabled { opacity:.55; cursor:default; }
   .weigh { color:var(--muted); font-size:.9rem; margin:.9em 0 0; }
+  .submitrow { display:flex; justify-content:center; margin-top:14px; }
   .weigh b { color:var(--ink); }
   .gate { margin-top:1.6em; padding-top:1.4em; border-top:1px solid var(--line); }
   button.cta { background:var(--accent); color:#fff; border:0; border-radius:9px; padding:12px 20px; font:inherit;
@@ -48,10 +50,12 @@
     <p class="sub">One ballot per Discord account. Your tier sets how heavy it lands.</p>
 
     <div class="opts" id="opts">
-      <button class="opt" data-realm="albion" disabled>Albion<small>the realm of Arthur</small></button>
-      <button class="opt" data-realm="hibernia" disabled>Hibernia<small>the realm of the Grove</small></button>
-      <button class="opt" data-realm="midgard" disabled>Midgard<small>the realm of the North</small></button>
+      <button class="opt" data-realm="albion" disabled>The realm of Arthur<small>Albion</small></button>
+      <button class="opt" data-realm="hibernia" disabled>The realm of Mordred<small>Hibernia</small></button>
+      <button class="opt" data-realm="midgard" disabled>The realm of Morgana<small>Midgard</small></button>
     </div>
+
+    <div class="submitrow"><button class="cta hidden" id="submit" disabled>Submit vote</button></div>
 
     <p class="weigh" id="weigh">You can vote once you're signed in.</p>
 
@@ -76,7 +80,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "p
 
 const $ = (id) => document.getElementById(id);
 const optsEl = $("opts");
+const submitEl = $("submit");
+const LABELS = { albion: "The realm of Arthur", hibernia: "The realm of Mordred", midgard: "The realm of Morgana" };
 let providerToken = sessionStorage.getItem("sh_poll_tok") || null;
+let mineRealm = null;
+let selected = null;
+let hasVote = false;
 
 async function api(action, extra, token) {
   const r = await fetch(FN, {
@@ -89,15 +98,14 @@ async function api(action, extra, token) {
 
 function renderResults(rows, total) {
   const box = $("results");
-  if (!rows) { box.classList.add("hidden"); return; }
-  const names = { albion: "Albion", hibernia: "Hibernia", midgard: "Midgard" };
+  if (!rows || !hasVote) { box.classList.add("hidden"); return; }
   const cls = { albion: "alb", hibernia: "hib", midgard: "mid" };
   box.innerHTML = "";
   for (const r of rows) {
     const pct = total > 0 ? Math.round((r.weight / total) * 100) : 0;
     const div = document.createElement("div");
     div.className = "bar";
-    div.innerHTML = '<div class="row"><span>' + names[r.realm] + '</span><span>' + r.weight + ' votes (' + pct + '%)</span></div>' +
+    div.innerHTML = '<div class="row"><span>' + (LABELS[r.realm] || r.realm) + '</span><span>' + r.weight + ' votes (' + pct + '%)</span></div>' +
       '<div class="track"><div class="fill ' + cls[r.realm] + '" style="width:' + pct + '%"></div></div>';
     box.appendChild(div);
   }
@@ -105,55 +113,94 @@ function renderResults(rows, total) {
 }
 
 function setMine(realm) {
+  mineRealm = realm;
+  hasVote = !!realm;
   for (const b of optsEl.querySelectorAll(".opt")) b.dataset.mine = b.dataset.realm === realm ? "1" : "0";
+}
+
+function updateSubmit() {
+  submitEl.disabled = !selected || selected === mineRealm;
+  submitEl.textContent = hasVote ? "Move my vote" : "Submit vote";
+}
+
+function setSelected(realm) {
+  selected = realm;
+  for (const b of optsEl.querySelectorAll(".opt")) b.dataset.sel = b.dataset.realm === realm ? "1" : "0";
+  updateSubmit();
 }
 
 function enableOptions(on) {
   for (const b of optsEl.querySelectorAll(".opt")) b.disabled = !on;
 }
 
+function showGate(html) {
+  $("msg").innerHTML = html;
+  $("gate").classList.remove("hidden");
+  $("login").disabled = false;
+  $("login").classList.remove("hidden");
+}
+
 async function load(authToken) {
   const r = await api("info", {}, authToken);
   const d = r.data || {};
-  if (d.results) renderResults(d.results, d.total || 0);
   if (d.me && !d.me.error) {
     enableOptions(true);
+    submitEl.classList.remove("hidden");
     setMine(d.me.vote || null);
-    $("weigh").innerHTML = "Your ballot weighs <b>" + d.me.weight + "</b>" + (d.me.vote ? " and is currently on <b>" + d.me.vote[0].toUpperCase() + d.me.vote.slice(1) + "</b>. Pick another to move it." : ". Pick a realm.");
+    setSelected(d.me.vote || null);
+    $("weigh").innerHTML = hasVote
+      ? "Your ballot weighs <b>" + d.me.weight + "</b> and is on <b>" + LABELS[d.me.vote] + "</b>. Pick another realm and submit to move it."
+      : "You are signed in. Pick a realm, then submit your vote.";
     $("gate").classList.add("hidden");
     $("msg").textContent = "";
+    if (hasVote) renderResults(d.results, d.total || 0);
   } else if (d.me && d.me.error) {
     enableOptions(false);
-    $("gate").classList.remove("hidden");
-    $("login").disabled = false;
-    $("login").classList.add("hidden");
-    $("msg").innerHTML = '<span class="bad">' + (d.me.message || "Sign-in needed.") + '</span>';
+    submitEl.classList.add("hidden");
+    showGate('<span class="bad">' + (d.me.message || "Sign-in needed.") + '</span>');
   }
 }
 
-optsEl.addEventListener("click", async (e) => {
+optsEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".opt");
   if (!btn || btn.disabled) return;
+  setSelected(btn.dataset.realm);
+});
+
+submitEl.addEventListener("click", async () => {
+  if (!selected || submitEl.disabled) return;
   enableOptions(false);
+  submitEl.disabled = true;
   $("weigh").textContent = "Casting your ballot...";
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { enableOptions(true); return; }
-  const r = await api("vote", { realm: btn.dataset.realm }, session.access_token);
+  if (!session) {
+    enableOptions(true);
+    submitEl.classList.add("hidden");
+    showGate('<span class="bad">Your sign-in expired. Sign in with Discord again.</span>');
+    return;
+  }
+  const r = await api("vote", { realm: selected }, session.access_token);
   const d = r.data || {};
   if (r.status === 200 && d.ok) {
     enableOptions(true);
-    setMine(btn.dataset.realm);
-    $("weigh").innerHTML = "Your ballot weighs <b>" + d.weight + "</b> and is on <b>" + btn.dataset.realm[0].toUpperCase() + btn.dataset.realm.slice(1) + "</b>. Pick another to move it.";
+    setMine(selected);
+    setSelected(selected);
+    $("weigh").innerHTML = "Your ballot weighs <b>" + d.weight + "</b> and is on <b>" + LABELS[selected] + "</b>. Pick another realm and submit to move it.";
     if (d.results) renderResults(d.results, d.total || 0);
   } else {
     enableOptions(true);
+    updateSubmit();
     $("msg").innerHTML = '<span class="bad">' + (d.message || "Could not record your vote.") + '</span>';
     $("gate").classList.remove("hidden");
+    $("login").classList.remove("hidden");
   }
 });
 
 $("login").addEventListener("click", async () => {
   $("login").disabled = true;
+  sessionStorage.removeItem("sh_poll_tok");
+  providerToken = null;
+  try { await supabase.auth.signOut({ scope: "local" }); } catch { /* no session */ }
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "discord",
     options: { scopes: "identify guilds.members.read", redirectTo: location.origin + "/poll/" },
@@ -162,6 +209,9 @@ $("login").addEventListener("click", async () => {
 });
 
 (async () => {
+  const qs = new URLSearchParams(location.search);
+  const hs = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const oauthErr = qs.get("error_description") || hs.get("error_description") || qs.get("error") || hs.get("error");
   // first load after the OAuth redirect: capture the Discord provider token, then clean the URL
   const { data: { session } } = await supabase.auth.getSession();
   if (session && session.provider_token) {
@@ -170,7 +220,10 @@ $("login").addEventListener("click", async () => {
     history.replaceState({}, "", location.pathname);
   }
   if (session) await load(session.access_token);
-  else $("login").disabled = false;
+  else if (oauthErr) {
+    history.replaceState({}, "", location.pathname);
+    showGate('<span class="bad">Discord sign-in failed: ' + oauthErr + '</span>');
+  } else $("login").disabled = false;
 })();
 </script>
 </body>
