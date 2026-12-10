@@ -22,10 +22,11 @@
   <nav>
     <a class="on" href="/">Realms</a>
     <a href="/herald/">Herald</a>
+    <a href="/trainer/">Trainer</a>
     <a href="/chronicle/">Chronicle</a>
     <a href="/enter/">Enter</a>
     <a href="/poll/">Poll</a>
-    <a class="discord" href="https://discord.gg/sleepyhallows">Discord</a>
+    <a class="discord" href="https://discord.gg/X5FpCJCWA">Discord</a>
   </nav>
 </header>
 
@@ -84,7 +85,7 @@
   <p class="dream">The realm war you remember &mdash; the game we all dreamed of &mdash; reborn.</p>
   <div class="cta">
     <a class="btn primary" href="/enter/">Download the client</a>
-    <a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a>
+    <a class="btn" href="https://discord.gg/X5FpCJCWA">Join the Discord</a>
   </div>
   <div class="rule" style="margin-top:28px"><span><i class="live-orb" aria-hidden="true"></i>ALPHA 3 CURRENTLY LIVE</span></div>
 </section>
@@ -246,7 +247,7 @@
       <p>The realms are open for Alpha&nbsp;3 testing. Download the launcher, sign in with Discord, and help us forge the world ahead of launch.</p>
       <div class="cta" style="margin-top:24px">
         <a class="btn primary" href="/enter/">Download the Client</a>
-        <a class="btn" href="https://discord.gg/sleepyhallows">Join the Discord</a>
+        <a class="btn" href="https://discord.gg/X5FpCJCWA">Join the Discord</a>
       </div>
       <p class="patreon-sub">Want to help shape the shard? Back development on <a href="https://www.patreon.com/SleepyHallows" target="_blank" rel="noopener noreferrer">Patreon</a> for weighted council ballots.</p>
     </div>
@@ -255,33 +256,6 @@
 
 <footer class="foot gut">Sleepy Hallows &middot; a Dark Age of Camelot freeshard in Unreal Engine</footer>
 <script type="module" src="/app.js"></script>
-<script>
-(() => {
-  const v = document.getElementById("devVideo");
-  const btn = document.getElementById("devPlay");
-  if (v && btn) {
-    btn.addEventListener("click", () => { btn.classList.add("is-hidden"); v.play().catch(() => {}); });
-    v.addEventListener("play", () => btn.classList.add("is-hidden"));
-    v.addEventListener("ended", () => btn.classList.remove("is-hidden"));
-  }
-
-  // Live poll countdown on the unified Realm Council Poll section (Monday Dec 14, 2026 8:00 AM PST)
-  const cdEl = document.getElementById("homePollCountdown");
-  if (cdEl) {
-    const closeMs = Date.parse("2026-12-14T16:00:00Z");
-    const tick = () => {
-      const diff = closeMs - Date.now();
-      if (diff <= 0) { cdEl.textContent = "Voting Closed"; return; }
-      const s = Math.floor(diff / 1000);
-      const d = Math.floor(s / 86400);
-      const h = Math.floor((s % 86400) / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      cdEl.textContent = "Closes in " + d + "d " + h + "h " + m + "m";
-    };
-    tick();
-    setInterval(tick, 30000);
-  }
-})();
-</script>
+<script defer src="/landing.js"></script>
 </body>
 </html>

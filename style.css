@@ -151,6 +151,12 @@ tbody tr:hover td{background:rgba(201,164,76,.06);}
 .post .date{color:var(--gold);font-family:var(--display);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
 .post h3{margin:.3em 0;color:var(--parch);font-size:1.6rem;}
 .post p{color:var(--ink);font-size:1.18rem;}
+.post ul{margin:.7em 0 0;padding-left:1.25em;color:var(--ink);font-size:1.18rem;}
+.post ul ul{margin-top:.3em;}
+.post li{margin:.35em 0;}
+.post li::marker{color:var(--gold);}
+.post strong{color:var(--parch);}
+.panel strong{color:var(--gold2);}
 
 /* developer news */
 .dev-news{margin-top:34px;scroll-margin-top:96px;}

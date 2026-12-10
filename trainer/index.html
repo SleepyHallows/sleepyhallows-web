@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainer &mdash; Sleepy Hallows</title>
+<meta name="description" content="Class specialization calculator and baseline abilities by level for Sleepy Hallows, a Dark Age of Camelot freeshard in Unreal Engine 5.">
+<link rel="canonical" href="https://sleepyhallows.com/trainer/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/trainer/trainer.css">
+</head>
+<body>
+<header class="nav gut">
+  <a class="brand" href="/">Sleepy&nbsp;Hallows</a>
+  <nav>
+    <a href="/">Realms</a>
+    <a href="/herald/">Herald</a>
+    <a class="on" href="/trainer/">Trainer</a>
+    <a href="/chronicle/">Chronicle</a>
+    <a href="/enter/">Enter</a>
+    <a href="/poll/">Poll</a>
+    <a class="discord" href="https://discord.gg/X5FpCJCWA">Discord</a>
+  </nav>
+</header>
+
+<div class="page-head gut">
+  <h1>The Trainer</h1>
+  <p>Specialization calculator and baseline abilities by level</p>
+</div>
+
+<main class="wrap gut trainer-main" id="trainer-app">
+  <noscript>
+    <div class="scroll trainer-msg">Enable JavaScript to use the specialization calculator.</div>
+  </noscript>
+
+  <p class="trainer-advisory" id="trainer-advisory">Class specialization is subject to change, contingent on data mining.</p>
+
+  <section class="trainer-controls" id="trainer-controls" aria-label="Character setup">
+    <div class="control-group control-realm">
+      <span class="field-label" id="realm-label">Realm</span>
+      <div class="realm-tabs" id="realm-tabs" role="radiogroup" aria-labelledby="realm-label">
+        <button type="button" class="realm-tab alb" role="radio" aria-checked="true" data-realm="alb">Albion</button>
+        <button type="button" class="realm-tab mid" role="radio" aria-checked="false" data-realm="mid" tabindex="-1">Midgard</button>
+        <button type="button" class="realm-tab hib" role="radio" aria-checked="false" data-realm="hib" tabindex="-1">Hibernia</button>
+      </div>
+    </div>
+
+    <div class="control-group control-class">
+      <label class="field-label" for="class-select">Class</label>
+      <div class="class-select-row">
+        <select id="class-select" class="t-select" disabled>
+          <option value="">Loading classes&hellip;</option>
+        </select>
+        <span id="class-meta" class="class-meta" hidden></span>
+      </div>
+    </div>
+
+    <div class="control-group control-level">
+      <div class="field-label-row">
+        <label class="field-label" for="level-select">Character Level</label>
+        <div id="level-presets" class="level-presets"></div>
+      </div>
+      <div class="stepper level-stepper">
+        <button type="button" class="step-btn" id="level-dec" aria-label="Lower character level" disabled>&minus;</button>
+        <select id="level-select" class="t-select level-select" disabled>
+          <option value="50">50</option>
+        </select>
+        <button type="button" class="step-btn" id="level-inc" aria-label="Raise character level" disabled>+</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="trainer-notice" class="trainer-notice" role="status" aria-live="polite" hidden></div>
+
+  <div id="state-box" class="scroll trainer-msg" role="status" aria-live="polite">
+    Loading class data from the realms&hellip;
+  </div>
+
+  <section id="class-roster" class="class-roster" aria-labelledby="roster-heading" hidden>
+    <div class="roster-head">
+      <h2 id="roster-heading">Albion Classes</h2>
+      <p>Choose a class to plan specializations and view baseline abilities by level</p>
+    </div>
+    <div id="class-roster-grid" class="class-roster-grid"></div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <div class="ra-spec-stage">
+    <section class="points-bar" id="points-bar" aria-label="Specialization points and build summary">
+      <div class="points-metrics-row">
+        <div class="pt-metric">
+          <span class="pt-k">Available</span>
+          <span class="pt-v" id="pts-avail">0</span>
+        </div>
+        <div class="pt-metric">
+          <span class="pt-k">Spent</span>
+          <span class="pt-v" id="pts-spent">0</span>
+        </div>
+        <div class="pt-metric pt-left" id="pts-left-box">
+          <span class="pt-k">Points Left</span>
+          <span class="pt-v" id="pts-left">0</span>
+        </div>
+        <div class="pts-meter" aria-hidden="true">
+          <div class="pts-meter-fill" id="pts-meter-fill"></div>
+        </div>
+        <button type="button" class="t-btn warn-btn" id="fit-level-btn" hidden>Fit to Level</button>
+      </div>
+
+      <div class="summary-share-row">
+        <p class="build-summary" id="build-summary" aria-live="polite"></p>
+        <div class="build-actions">
+          <button type="button" class="t-btn" id="copy-link-btn">Copy Link</button>
+          <button type="button" class="t-btn ghost" id="reset-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="realm-jump" id="realm-jump">
+      <div class="realm-jump-text">
+        <span class="chip chip-gold" id="realm-jump-chip">R1L0 &middot; 0 Pts</span>
+        <span id="realm-jump-summary">RvR Talents &mdash; Realm Abilities</span>
+      </div>
+      <a class="realm-jump-link" href="#realm-section">View RvR talents &darr;</a>
+    </div>
+
+    <div class="baseline-jump" id="baseline-jump">
+      <div class="baseline-jump-text">
+        <span class="chip chip-gold">0 Pts</span>
+        <span id="baseline-jump-summary">Baseline by level</span>
+      </div>
+      <a class="baseline-jump-link" href="#baseline-panel">View per-level baseline &darr;</a>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="spec-col" id="spec-panel" aria-labelledby="spec-heading">
+        <div class="col-head">
+          <div>
+            <h2 id="spec-heading">Trainable Specializations</h2>
+            <p class="col-sub" id="spec-sub">Spend specialization points up to your character level</p>
+          </div>
+          <div class="col-tools">
+            <button type="button" class="text-btn" id="expand-toggle-btn">Expand all</button>
+          </div>
+        </div>
+        <div class="spec-list" id="spec-list"></div>
+      </section>
+
+      <section class="base-col" id="baseline-panel" aria-labelledby="baseline-heading">
+        <div class="col-head base-head">
+          <div>
+            <div class="base-eyebrow">Automatic &middot; 0 Spec Points</div>
+            <h2 id="baseline-heading">Baseline by Level</h2>
+            <p class="col-sub" id="baseline-sub">Granted by character level alone &mdash; no points needed</p>
+          </div>
+        </div>
+        <div class="base-toolbar" id="baseline-toolbar">
+          <div class="filter-chips" id="baseline-filters" role="tablist" aria-label="Filter baseline abilities and spell lines"></div>
+        </div>
+        <div class="timeline" id="baseline-timeline" tabindex="0"></div>
+      </section>
+    </div>
+    </div>
+
+    <section class="realm-section" id="realm-section" aria-labelledby="realm-heading">
+      <div class="realm-head">
+        <div>
+          <div class="realm-eyebrow">Realm Rank &middot; Realm Skill Points</div>
+          <h2 id="realm-heading">RvR Talents</h2>
+          <p class="realm-sub" id="realm-sub">Realm Abilities &mdash; spend realm skill points earned from realm rank</p>
+        </div>
+        <div class="realm-head-tools">
+          <button type="button" class="text-btn" id="ra-expand-toggle-btn">Expand all</button>
+        </div>
+      </div>
+
+      <div class="realm-points-bar" id="realm-points-bar" role="region" aria-label="Realm rank and realm skill points">
+        <div class="realm-controls-band">
+          <div class="realm-rank-group">
+            <div class="field-label-row">
+              <span class="field-label" id="realm-rank-label">Realm Rank <span class="realm-rank-readout" id="realm-rank-readout" data-realm-level="0">R1L0</span></span>
+              <div id="realm-presets" class="realm-presets"></div>
+            </div>
+            <div class="ra-rank-stepper" role="group" aria-labelledby="realm-rank-label">
+              <button type="button" class="ra-step-btn" id="realm-dec" aria-label="Lower realm level" disabled>&minus;</button>
+              <select id="realm-rank-select" class="t-select realm-rank-select" aria-label="Realm rank" disabled>
+                <option value="1">R1</option>
+              </select>
+              <select id="realm-sub-select" class="t-select realm-sub-select" aria-label="Realm sub-level" disabled>
+                <option value="0">L0</option>
+              </select>
+              <button type="button" class="ra-step-btn" id="realm-inc" aria-label="Raise realm level" disabled>+</button>
+            </div>
+          </div>
+
+          <div class="realm-metrics-wrap">
+            <div class="realm-metrics-row">
+              <div class="realm-pt-metric">
+                <span class="realm-pt-k">Available</span>
+                <span class="realm-pt-v" id="realm-pts-avail">0</span>
+              </div>
+              <div class="realm-pt-metric">
+                <span class="realm-pt-k">Spent</span>
+                <span class="realm-pt-v" id="realm-pts-spent">0</span>
+              </div>
+              <div class="realm-pt-metric realm-pt-left" id="realm-pts-left-box">
+                <span class="realm-pt-k">Points Left</span>
+                <span class="realm-pt-v" id="realm-pts-left">0</span>
+              </div>
+              <div class="realm-pts-meter" aria-hidden="true">
+                <div class="realm-pts-meter-fill" id="realm-pts-meter-fill"></div>
+              </div>
+              <button type="button" class="t-btn warn-btn" id="realm-fit-btn" hidden>Fit to Rank</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="realm-level-limit" id="realm-level-limit-note" hidden></p>
+
+        <div class="realm-summary-row">
+          <p class="realm-summary" id="realm-summary" aria-live="polite"></p>
+          <div class="realm-actions">
+            <button type="button" class="t-btn" id="realm-copy-btn">Copy Link</button>
+            <button type="button" class="t-btn ghost" id="realm-reset-btn">Reset RvR</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ra-rr5-slot" class="ra-rr5-slot"></div>
+
+      <div class="ra-toolbar" id="ra-toolbar">
+        <div class="ra-filters" id="ra-filters" role="group" aria-label="Filter realm abilities"></div>
+      </div>
+
+      <div class="ra-list" id="ra-list"></div>
+    </section>
+
+    <div class="mobile-points-hud" id="mobile-hud" role="region" aria-label="Points summary">
+      <span class="mh-lvl" id="mh-lvl">Lv 50</span>
+      <span class="mh-pts" id="mh-pts">Left: 0 / 0</span>
+      <span class="ra-mh-pts" id="ra-mh-pts" hidden>RvR: 0 / 0</span>
+      <button type="button" class="t-btn warn-btn mh-fit" id="mh-fit-btn" hidden>Fit</button>
+      <button type="button" class="t-btn warn-btn ra-mh-fit" id="ra-mh-fit-btn" hidden>Fit RvR</button>
+      <a class="mh-top" href="#trainer-app">Top &uarr;</a>
+    </div>
+  </div>
+
+  <p class="trainer-data-note" id="data-note" hidden></p>
+</main>
+
+<footer class="foot gut">Sleepy Hallows &middot; The Trainer</footer>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/trainer/trainer.js"></script>
+</body>
+</html>

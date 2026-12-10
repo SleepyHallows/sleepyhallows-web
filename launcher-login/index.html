@@ -22,6 +22,7 @@
   button:disabled { opacity:.5; cursor:default; }
   .msg { margin-top:1rem; font-size:.92rem; }
   .bad { color:var(--bad); } .ok { color:var(--ok); }
+  .warn { color:#e0b86b; }
 </style>
 </head>
 <body>
@@ -29,51 +30,14 @@
   <div class="card">
     <h1>Sign in to Sleepy Hallows</h1>
     <p>Your launcher shows a code. Continue only if it matches the one below.</p>
+    <p class="hint warn">Only continue if you pressed <b>Log in with Discord</b> in your own launcher just now. If someone sent you this link, close this page: they are trying to get into your account.</p>
     <div class="code" id="code">&middot;&middot;&middot;&middot;-&middot;&middot;&middot;&middot;</div>
     <p class="hint">Signing in checks your Discord membership and links your game account.</p>
     <button id="login" disabled>Log in with Discord</button>
     <div class="msg" id="msg"></div>
   </div>
 </main>
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/+esm";
-const SUPABASE_URL = "https://cltsqinfyjdxlfdxhuts.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mDRR86y-GXMsXDm64TvKaw_7OxXytaN";
-const FN = SUPABASE_URL + "/functions/v1/launcher";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", persistSession: true } });
-
-const $ = (id) => document.getElementById(id);
-const session = new URLSearchParams(location.search).get("session");
-if (session) try { sessionStorage.setItem("sh_session", session); } catch {}
-
-async function call(route, body, token) {
-  const headers = { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + (token || SUPABASE_KEY) };
-  const r = await fetch(FN + "/" + route, { method: "POST", headers, body: JSON.stringify(body) });
-  return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
-}
-
-async function showCode() {
-  if (!session) { $("msg").innerHTML = '<span class="bad">No sign-in code. Open this page from the launcher.</span>'; return; }
-  const r = await call("session", { sessionId: session });
-  if (r.ok && r.data.userCode) {
-    $("code").textContent = r.data.userCode;
-    if (r.data.status === "pending") $("login").disabled = false;
-    else $("msg").innerHTML = '<span class="bad">This sign-in has already been used or expired. Start again from the launcher.</span>';
-  } else {
-    $("msg").innerHTML = '<span class="bad">This sign-in link is not valid. Press Log in with Discord in the launcher again.</span>';
-  }
-}
-
-$("login").addEventListener("click", async () => {
-  $("login").disabled = true;
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: "discord",
-    options: { scopes: "identify guilds.members.read", redirectTo: location.origin + "/launcher-login/done" },
-  });
-  if (error) { $("msg").innerHTML = '<span class="bad">Could not start Discord sign-in: ' + error.message + '</span>'; $("login").disabled = false; }
-});
-
-showCode();
-</script>
+<script src="/vendor/supabase-js-2.47.10/supabase.js"></script>
+<script type="module" src="/launcher-login/login.js"></script>
 </body>
 </html>
