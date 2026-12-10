@@ -42,6 +42,52 @@
   .ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
   .ornament svg { width: 16px; height: 16px; flex: 0 0 auto; opacity: .9; }
 
+  /* Poll Closing Countdown */
+  .countdown-bar {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    margin: 20px auto 0; padding: 16px 22px 15px; max-width: 560px;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 164, 76, .34);
+    background:
+      radial-gradient(100% 140% at 50% 0%, rgba(201, 164, 76, .12), transparent 68%),
+      rgba(15, 12, 10, .82);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .48), inset 0 0 0 1px rgba(201, 164, 76, .08);
+    backdrop-filter: blur(4px);
+  }
+  .cd-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--gold2); margin: 0;
+  }
+  .cd-label .ember {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--gold2);
+    box-shadow: 0 0 10px 2px rgba(230, 200, 120, .55);
+  }
+  .cd-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(66px, 84px)); gap: 10px;
+  }
+  .cd-unit {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px 6px 7px; border-radius: 8px;
+    border: 1px solid rgba(201, 164, 76, .24);
+    background: linear-gradient(180deg, rgba(28, 23, 18, .9), rgba(14, 11, 9, .95));
+  }
+  .cd-num {
+    font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 700; line-height: 1.05;
+    color: var(--parch); font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 16px rgba(230, 200, 120, .28);
+  }
+  .cd-name {
+    font-family: var(--display); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 3px;
+  }
+  .cd-local {
+    margin: 0; color: var(--muted); font-size: .96rem; font-style: italic; text-align: center;
+  }
+  .cd-local b { color: var(--parch); font-style: normal; font-weight: 500; }
+  .countdown-bar.is-closed .cd-label .ember { background: var(--bad); box-shadow: 0 0 10px rgba(238, 123, 119, .55); }
+  .countdown-bar.is-closed .cd-num { color: var(--muted); text-shadow: none; }
+
   /* Main Voting Hall Frame */
   .hall {
     position: relative;
@@ -373,6 +419,7 @@
     .opts { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
     .hall { padding: 22px 16px 24px; }
     .status-bar { flex-direction: column; align-items: flex-start; }
+    .cd-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 7px; width: 100%; }
   }
 </style>
 </head>
@@ -396,6 +443,17 @@
     <p class="poll-sub">One ballot per Discord account. Choose your banner &mdash; your Patreon Discord tier sets how heavy your ballot lands.</p>
     <div class="ornament" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.5 12L12 22L8.5 12Z"/></svg>
+    </div>
+
+    <div class="countdown-bar" id="countdownBar" role="timer" aria-live="off">
+      <p class="cd-label" id="cdLabel"><span class="ember"></span><span id="cdLabelText">Voting Closes In</span></p>
+      <div class="cd-grid" id="cdGrid">
+        <div class="cd-unit"><span class="cd-num" id="cdDays">--</span><span class="cd-name">Days</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdHours">--</span><span class="cd-name">Hours</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdMins">--</span><span class="cd-name">Mins</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdSecs">--</span><span class="cd-name">Secs</span></div>
+      </div>
+      <p class="cd-local" id="cdLocal">Calculating your local closing time...</p>
     </div>
   </section>
 
@@ -499,6 +557,7 @@ const SUPABASE_URL = "https://cltsqinfyjdxlfdxhuts.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mDRR86y-GXMsXDm64TvKaw_7OxXytaN";
 const FN = SUPABASE_URL + "/functions/v1/poll";
 const SLUG = "new-class-realm";
+const DEFAULT_CLOSES_AT = "2026-12-14T16:00:00Z"; // Monday, Dec 14, 2026 at 8:00 AM Pacific (PST)
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", persistSession: true } });
 
 const $ = (id) => document.getElementById(id);
@@ -526,6 +585,80 @@ let hasVote = false;
 let pollOpen = true;
 let myWeight = 1;
 let myTier = null;
+let closesAtMs = Date.parse(DEFAULT_CLOSES_AT);
+let countdownTimer = null;
+
+function formatLocalClose(ms) {
+  const dt = new Date(ms);
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(dt);
+  } catch {
+    return dt.toLocaleString();
+  }
+}
+
+function setCloseTarget(iso) {
+  const parsed = iso ? Date.parse(iso) : NaN;
+  if (!Number.isNaN(parsed)) closesAtMs = parsed;
+  const localEl = $("cdLocal");
+  localEl.replaceChildren();
+  const closed = Date.now() >= closesAtMs;
+  localEl.append(closed ? "Poll closed " : "Closes ");
+  const b = document.createElement("b");
+  b.textContent = formatLocalClose(closesAtMs);
+  localEl.append(b, " (your local time)");
+  tickCountdown();
+}
+
+function tickCountdown() {
+  const bar = $("countdownBar");
+  const diff = closesAtMs - Date.now();
+  if (diff <= 0) {
+    $("cdDays").textContent = "00";
+    $("cdHours").textContent = "00";
+    $("cdMins").textContent = "00";
+    $("cdSecs").textContent = "00";
+    $("cdLabelText").textContent = "Voting Closed";
+    bar.classList.add("is-closed");
+    if (pollOpen) {
+      pollOpen = false;
+      enableOptions(false);
+      submitEl.classList.add("hidden");
+      if (myWeight && (hasVote || !($("gate").classList.contains("hidden")))) {
+        setWeighStatus(myWeight, myTier, mineRealm, false);
+      } else {
+        $("weigh").textContent = "This poll has closed.";
+      }
+    }
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    return;
+  }
+  bar.classList.remove("is-closed");
+  $("cdLabelText").textContent = "Voting Closes In";
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  $("cdDays").textContent = String(days);
+  $("cdHours").textContent = pad(hours);
+  $("cdMins").textContent = pad(mins);
+  $("cdSecs").textContent = pad(secs);
+}
+
+function startCountdown() {
+  setCloseTarget(DEFAULT_CLOSES_AT);
+  if (countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = setInterval(tickCountdown, 1000);
+}
 
 async function api(action, extra, token) {
   try {
@@ -717,6 +850,7 @@ async function callAuthed(action, extra, authToken) {
 async function load(authToken) {
   const r = await callAuthed("info", {}, authToken);
   const d = r.data || {};
+  if (d.poll?.closes_at) setCloseTarget(d.poll.closes_at);
   if (typeof d.open === "boolean") pollOpen = d.open;
 
   if (!r.ok) {
@@ -827,6 +961,7 @@ $("login").addEventListener("click", async () => {
 });
 
 (async () => {
+  startCountdown();
   const qs = new URLSearchParams(location.search);
   const hs = new URLSearchParams(location.hash.replace(/^#/, ""));
   const hadCode = qs.has("code");
@@ -850,6 +985,12 @@ $("login").addEventListener("click", async () => {
     showGate("Discord sign-in did not complete. If you opened this link inside Discord's in-app browser, open it directly in Chrome or Safari and sign in again.", true);
   } else {
     $("login").disabled = false;
+    const pub = await api("info", {}, null);
+    if (pub.ok && pub.data) {
+      if (pub.data.poll?.closes_at) setCloseTarget(pub.data.poll.closes_at);
+      if (typeof pub.data.open === "boolean") pollOpen = pub.data.open;
+      if (!pollOpen && pub.data.results) renderResults(pub.data.results, pub.data.total || 0);
+    }
   }
 })();
 </script>
