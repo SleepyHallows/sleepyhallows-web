@@ -22,13 +22,13 @@ const ROSTER = [
   { name: "Merrick", realm: 1, class_name: "Armsman", level: 44, realm_points: 444910, guild_name: "Grey March" },
   { name: "Freya", realm: 2, class_name: "Runemaster", level: 39, realm_points: 434725, guild_name: "Stormbound" },
   { name: "Peekaboo", realm: 3, class_name: "Nightshade", level: 44, realm_points: 424680, guild_name: "Mistcourt" },
-  { name: "SussyBaka", realm: 1, class_name: "Infiltrator", level: 39, realm_points: 414930, guild_name: "Crown of Thorns" },
+  { name: "sussybaka", realm: 1, class_name: "Infiltrator", level: 39, realm_points: 414930, guild_name: "Crown of Thorns" },
   { name: "Eirik", realm: 2, class_name: "Thane", level: 44, realm_points: 405260, guild_name: "Ymir's Chosen" },
   { name: "Oisin", realm: 3, class_name: "Champion", level: 39, realm_points: 395810, guild_name: "Tara's Spear" },
   { name: "Godric", realm: 1, class_name: "Paladin", level: 34, realm_points: 386540, guild_name: "Emberwatch" },
   { name: "Ingrid", realm: 2, class_name: "Healer", level: 39, realm_points: 377450, guild_name: "Frostfang Clan" },
   { name: "Niamh", realm: 3, class_name: "Enchanter", level: 44, realm_points: 368560, guild_name: "Grove of Whispers" },
-  { name: "TouchGrass", realm: 1, class_name: "Scout", level: 39, realm_points: 359870, guild_name: "The Ivory Order" },
+  { name: "touchgrass", realm: 1, class_name: "Scout", level: 39, realm_points: 359870, guild_name: "The Ivory Order" },
   { name: "Bjorn", realm: 2, class_name: "Warrior", level: 34, realm_points: 351380, guild_name: "The Raven Banner" },
   { name: "Tiernan", realm: 3, class_name: "Hero", level: 44, realm_points: 343120, guild_name: "The Blackthorn" },
   { name: "Lyra", realm: 1, class_name: "Theurgist", level: 34, realm_points: 335075, guild_name: "Grey March" },
@@ -84,4 +84,5 @@ function init() {
   });
 }
 init();
+
 
