@@ -1,10 +1,18 @@
 /* Sleepy Hallows — illustrated landing page enhancements (scoped solely to index.html; cleanly reversible). */
 
-/* Ambient floating hero embers */
-.hero { position: relative; }
+/* Ambient floating hero embers + tightened above-the-fold hero proportions */
+.hero { position: relative; padding-block: 26px 24px; }
+.hero .logo { width: clamp(116px, 15vw, 146px); margin-bottom: 6px; }
+.hero .eyebrow { font-size: .88rem; margin-bottom: .28rem; }
+.hero .promise { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.03; }
+.hero .promise .reforged { margin: .32em 0 .1em; }
+.hero .dream { font-size: 1.18rem; margin-top: .65rem; }
+.hero .cta { margin-top: 18px; }
+.hero .btn { padding: 12px 26px; font-size: .88rem; }
+.hero .rule { margin-top: 18px; }
 .hero-carry {
-  margin: 10px auto 0; max-width: 560px;
-  font-size: 1.05rem; font-style: italic; color: var(--parch); opacity: .88;
+  margin: 8px auto 0; max-width: 560px;
+  font-size: 1rem; font-style: italic; color: var(--parch); opacity: .88;
 }
 .embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .embers span {
@@ -215,7 +223,8 @@
 }
 
 .section-h { margin-top: 52px; }
-.dev-news .section-h { margin-top: 36px; }
+.dev-news { margin-top: 14px; }
+.dev-news .section-h { margin-top: 8px; }
 
 @media (max-width: 860px) {
   .realms-illu, .pillars { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
