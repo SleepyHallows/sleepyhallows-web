@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -83,33 +83,99 @@ const $ = (id) => document.getElementById(id);
 const optsEl = $("opts");
 const submitEl = $("submit");
 const LABELS = { albion: "The realm of Arthur", hibernia: "The realm of Mordred", midgard: "The realm of Morgana" };
-let providerToken = localStorage.getItem("sh_poll_tok") || sessionStorage.getItem("sh_poll_tok") || null;
-if (providerToken) localStorage.setItem("sh_poll_tok", providerToken);
+
+function readStoredToken() {
+  try { return localStorage.getItem("sh_poll_tok") || sessionStorage.getItem("sh_poll_tok") || null; }
+  catch { return null; }
+}
+function saveStoredToken(tok) {
+  try {
+    if (tok) localStorage.setItem("sh_poll_tok", tok);
+    else { localStorage.removeItem("sh_poll_tok"); sessionStorage.removeItem("sh_poll_tok"); }
+  } catch { /* storage blocked */ }
+}
+
+let providerToken = readStoredToken();
+if (providerToken) saveStoredToken(providerToken);
 let mineRealm = null;
 let selected = null;
 let hasVote = false;
+let pollOpen = true;
+let myWeight = 1;
+let myTier = null;
 
 async function api(action, extra, token) {
-  const r = await fetch(FN, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + (token || SUPABASE_KEY) },
-    body: JSON.stringify({ action, slug: SLUG, providerToken, ...(extra || {}) }),
-  });
-  return { status: r.status, data: await r.json().catch(() => ({})) };
+  try {
+    const r = await fetch(FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + (token || SUPABASE_KEY) },
+      body: JSON.stringify({ action, slug: SLUG, providerToken, ...(extra || {}) }),
+    });
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+  } catch (e) {
+    return { ok: false, status: 0, data: { error: "network", message: "Could not reach the poll service. Check your connection and try again." } };
+  }
+}
+
+function setMsg(text, cls) {
+  const el = $("msg");
+  el.textContent = text || "";
+  el.className = cls ? "msg " + cls : "msg";
+}
+
+function setWeighStatus(weight, tier, voteRealm, open) {
+  const el = $("weigh");
+  el.replaceChildren();
+  const tierLabel = tier ? tier + " (" + weight + " votes)" : weight + (weight === 1 ? " vote" : " votes");
+  if (!open) {
+    if (voteRealm) {
+      el.append("This poll has closed. Your ballot weighed ");
+      const b1 = document.createElement("b"); b1.textContent = String(weight) + (tier ? " (" + tier + ")" : ""); el.append(b1);
+      el.append(" on ");
+      const b2 = document.createElement("b"); b2.textContent = LABELS[voteRealm] || voteRealm; el.append(b2);
+      el.append(".");
+    } else {
+      el.textContent = "This poll has closed.";
+    }
+    return;
+  }
+  if (voteRealm) {
+    el.append("Your ballot weighs ");
+    const b1 = document.createElement("b"); b1.textContent = String(weight) + (tier ? " (" + tier + ")" : ""); el.append(b1);
+    el.append(" and is on ");
+    const b2 = document.createElement("b"); b2.textContent = LABELS[voteRealm] || voteRealm; el.append(b2);
+    el.append(". Pick another realm and submit to move it.");
+  } else {
+    el.append("You are signed in as ");
+    const b1 = document.createElement("b"); b1.textContent = tierLabel; el.append(b1);
+    el.append(". Pick a realm, then submit your vote.");
+  }
 }
 
 function renderResults(rows, total) {
   const box = $("results");
-  if (!rows || !hasVote) { box.classList.add("hidden"); return; }
+  if (!rows || (!hasVote && pollOpen)) { box.classList.add("hidden"); return; }
   const cls = { albion: "alb", hibernia: "hib", midgard: "mid" };
-  box.innerHTML = "";
+  box.replaceChildren();
   for (const r of rows) {
     const pct = total > 0 ? Math.round((r.weight / total) * 100) : 0;
     const div = document.createElement("div");
     div.className = "bar";
-    div.innerHTML = '<div class="row"><span>' + (LABELS[r.realm] || r.realm) + '</span><span>' + r.weight + ' votes (' + pct + '%)</span></div>' +
-      '<div class="track"><div class="fill ' + cls[r.realm] + '" style="width:' + pct + '%"></div></div>';
-    box.appendChild(div);
+    const row = document.createElement("div");
+    row.className = "row";
+    const left = document.createElement("span");
+    left.textContent = LABELS[r.realm] || r.realm;
+    const right = document.createElement("span");
+    right.textContent = r.weight + (r.weight === 1 ? " vote" : " votes") + " (" + pct + "%)";
+    row.append(left, right);
+    const track = document.createElement("div");
+    track.className = "track";
+    const fill = document.createElement("div");
+    fill.className = "fill " + (cls[r.realm] || "");
+    fill.style.width = pct + "%";
+    track.append(fill);
+    div.append(row, track);
+    box.append(div);
   }
   box.classList.remove("hidden");
 }
@@ -121,7 +187,7 @@ function setMine(realm) {
 }
 
 function updateSubmit() {
-  submitEl.disabled = !selected || selected === mineRealm;
+  submitEl.disabled = !pollOpen || !selected || selected === mineRealm;
   submitEl.textContent = hasVote ? "Move my vote" : "Submit vote";
 }
 
@@ -135,31 +201,85 @@ function enableOptions(on) {
   for (const b of optsEl.querySelectorAll(".opt")) b.disabled = !on;
 }
 
-function showGate(html) {
-  $("msg").innerHTML = html;
+function showGate(text, isError) {
+  setMsg(text, isError ? "bad" : "");
   $("gate").classList.remove("hidden");
   $("login").disabled = false;
   $("login").classList.remove("hidden");
 }
 
+async function getValidToken(currentToken) {
+  if (currentToken) return currentToken;
+  const { data: { session } } = await supabase.auth.getSession();
+  return session ? session.access_token : null;
+}
+
+async function callAuthed(action, extra, authToken) {
+  let tok = await getValidToken(authToken);
+  if (!tok) return { ok: false, status: 401, data: { error: "auth", message: "Your sign-in expired. Sign in with Discord again." } };
+  let r = await api(action, extra, tok);
+  // If Supabase returned 401 (e.g. stale access token), refresh once before failing.
+  // Skip refresh if the Edge Function gateway itself rejected asymmetric JWTs.
+  if (r.status === 401 && r.data?.code !== "UNAUTHORIZED_ASYMMETRIC_JWT") {
+    const { data: refreshed } = await supabase.auth.refreshSession().catch(() => ({ data: {} }));
+    if (refreshed?.session?.access_token && refreshed.session.access_token !== tok) {
+      tok = refreshed.session.access_token;
+      if (refreshed.session.provider_token) {
+        providerToken = refreshed.session.provider_token;
+        saveStoredToken(providerToken);
+      }
+      r = await api(action, extra, tok);
+    }
+  }
+  return r;
+}
+
 async function load(authToken) {
-  const r = await api("info", {}, authToken);
+  const r = await callAuthed("info", {}, authToken);
   const d = r.data || {};
+  if (typeof d.open === "boolean") pollOpen = d.open;
+
+  if (!r.ok) {
+    enableOptions(false);
+    submitEl.classList.add("hidden");
+    if (d.code === "UNAUTHORIZED_ASYMMETRIC_JWT") {
+      showGate("Poll service configuration error (Edge Function JWT verification needs to be disabled). Please notify staff.", true);
+    } else if (r.status === 401) {
+      saveStoredToken(null);
+      providerToken = null;
+      await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      showGate("Your sign-in expired. Sign in with Discord again.", true);
+    } else {
+      showGate(d.message || "Could not verify your Discord sign-in. Try again in a moment.", true);
+    }
+    return;
+  }
+
   if (d.me && !d.me.error) {
-    enableOptions(true);
-    submitEl.classList.remove("hidden");
+    myWeight = d.me.weight || 1;
+    myTier = d.me.tier || null;
+    enableOptions(pollOpen);
+    if (pollOpen) submitEl.classList.remove("hidden");
+    else submitEl.classList.add("hidden");
     setMine(d.me.vote || null);
     setSelected(d.me.vote || null);
-    $("weigh").innerHTML = hasVote
-      ? "Your ballot weighs <b>" + d.me.weight + "</b> and is on <b>" + LABELS[d.me.vote] + "</b>. Pick another realm and submit to move it."
-      : "You are signed in. Pick a realm, then submit your vote.";
+    setWeighStatus(myWeight, myTier, d.me.vote || null, pollOpen);
     $("gate").classList.add("hidden");
-    $("msg").textContent = "";
-    if (hasVote) renderResults(d.results, d.total || 0);
+    setMsg("", "");
+    if (hasVote || !pollOpen) renderResults(d.results, d.total || 0);
   } else if (d.me && d.me.error) {
     enableOptions(false);
     submitEl.classList.add("hidden");
-    showGate('<span class="bad">' + (d.me.message || "Sign-in needed.") + '</span>');
+    if (d.me.error === "provider" || d.me.error === "auth") {
+      saveStoredToken(null);
+      providerToken = null;
+    }
+    showGate(d.me.message || "Sign in with Discord to vote.", true);
+    if (!pollOpen && d.results) renderResults(d.results, d.total || 0);
+  } else {
+    enableOptions(false);
+    submitEl.classList.add("hidden");
+    showGate("Sign in with Discord to vote.", false);
   }
 }
 
@@ -170,66 +290,85 @@ optsEl.addEventListener("click", (e) => {
 });
 
 submitEl.addEventListener("click", async () => {
-  if (!selected || submitEl.disabled) return;
+  if (!selected || submitEl.disabled || !pollOpen) return;
   enableOptions(false);
   submitEl.disabled = true;
   $("weigh").textContent = "Casting your ballot...";
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) {
-    enableOptions(true);
+    enableOptions(false);
     submitEl.classList.add("hidden");
-    showGate('<span class="bad">Your sign-in expired. Sign in with Discord again.</span>');
+    $("weigh").textContent = "You can vote once you're signed in.";
+    showGate("Your sign-in expired. Sign in with Discord again.", true);
     return;
   }
-  const r = await api("vote", { realm: selected }, session.access_token);
+  const r = await callAuthed("vote", { realm: selected }, session.access_token);
   const d = r.data || {};
   if (r.status === 200 && d.ok) {
+    myWeight = d.weight || myWeight;
+    myTier = d.tier !== undefined ? d.tier : myTier;
     enableOptions(true);
     setMine(selected);
     setSelected(selected);
-    $("weigh").innerHTML = "Your ballot weighs <b>" + d.weight + "</b> and is on <b>" + LABELS[selected] + "</b>. Pick another realm and submit to move it.";
+    setWeighStatus(myWeight, myTier, selected, pollOpen);
+    $("gate").classList.add("hidden");
+    setMsg("", "");
     if (d.results) renderResults(d.results, d.total || 0);
   } else {
-    enableOptions(true);
-    updateSubmit();
-    $("msg").innerHTML = '<span class="bad">' + (d.message || "Could not record your vote.") + '</span>';
-    $("gate").classList.remove("hidden");
-    $("login").classList.remove("hidden");
+    setWeighStatus(myWeight, myTier, mineRealm, pollOpen);
+    if (r.status === 401) {
+      enableOptions(false);
+      submitEl.classList.add("hidden");
+      showGate(d.message || "Your Discord sign-in expired. Sign in again.", true);
+    } else {
+      enableOptions(pollOpen);
+      updateSubmit();
+      showGate(d.message || "Could not record your vote.", true);
+    }
   }
 });
 
 $("login").addEventListener("click", async () => {
   $("login").disabled = true;
-  localStorage.removeItem("sh_poll_tok");
-  sessionStorage.removeItem("sh_poll_tok");
+  saveStoredToken(null);
   providerToken = null;
   try { await supabase.auth.signOut({ scope: "local" }); } catch { /* no session */ }
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "discord",
     options: { scopes: "identify guilds.members.read", redirectTo: location.origin + "/poll/" },
   });
-  if (error) { $("msg").innerHTML = '<span class="bad">Could not start Discord sign-in: ' + error.message + '</span>'; $("login").disabled = false; }
+  if (error) {
+    showGate("Could not start Discord sign-in: " + error.message, true);
+  }
 });
 
 (async () => {
   const qs = new URLSearchParams(location.search);
   const hs = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const hadCode = qs.has("code");
   const oauthErr = qs.get("error_description") || hs.get("error_description") || qs.get("error") || hs.get("error");
-  // first load after the OAuth redirect: capture the Discord provider token, then clean the URL
-  const { data: { session } } = await supabase.auth.getSession();
+  if (oauthErr) {
+    history.replaceState({}, "", location.pathname);
+    showGate("Discord sign-in failed: " + oauthErr, true);
+    return;
+  }
+  // On return from Discord OAuth, supabase-js completes the PKCE exchange during initialization.
+  const { data: { session }, error: sessErr } = await supabase.auth.getSession();
   if (session && session.provider_token) {
     providerToken = session.provider_token;
-    localStorage.setItem("sh_poll_tok", providerToken);
+    saveStoredToken(providerToken);
+    history.replaceState({}, "", location.pathname);
+  } else if (hadCode) {
     history.replaceState({}, "", location.pathname);
   }
-  if (session) await load(session.access_token);
-  else if (oauthErr) {
-    history.replaceState({}, "", location.pathname);
-    showGate('<span class="bad">Discord sign-in failed: ' + oauthErr + '</span>');
-  } else $("login").disabled = false;
+  if (session) {
+    await load(session.access_token);
+  } else if (hadCode || sessErr) {
+    showGate("Discord sign-in did not complete. If you opened this link inside Discord's in-app browser, open it directly in Chrome or Safari and sign in again.", true);
+  } else {
+    $("login").disabled = false;
+  }
 })();
 </script>
 </body>
 </html>
-
-
