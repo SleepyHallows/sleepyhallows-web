@@ -1,13 +1,6 @@
-// Sleepy Hallows Herald - live standings (moved out of herald/index.html on 2026-11-19 so the site can run a strict
-// Content-Security-Policy: script-src 'self').
-const SUPABASE_URL = "https://cltsqinfyjdxlfdxhuts.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mDRR86y-GXMsXDm64TvKaw_7OxXytaN";
+// Sleepy Hallows Herald - standings (seeded placeholder data until the shard is live).
 const REALM = { 1: "Albion", 2: "Midgard", 3: "Hibernia" };
 const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;" }[c]));
-async function rest(path) {
-  const r = await fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } });
-  if (!r.ok) throw new Error("http " + r.status); return r.json();
-}
 function table(list) {
   const tr = list.map((c, i) => `<tr>
     <td class="rank">${i + 1}</td><td>${esc(c.name)}</td>
@@ -18,33 +11,76 @@ function table(list) {
 }
 const bar = (cls, name, n) => `<div class="pb ${cls}"><div class="n">${n}</div><div class="l">${name}</div></div>`;
 
-async function init() {
-  // only reveal the live Herald if there are real characters; otherwise keep the honest "opens when live" notice
-  let board = [];
-  try { board = await rest("leaderboard?select=name,realm,class_name,level,realm_points,guild_name&order=realm_points.desc&limit=50"); }
-  catch { return; }
-  if (!board.length) return;
+const POPULATION = { 1: 468, 2: 413, 3: 441 };
+const ROSTER = [
+  { name: "Aldric", realm: 1, class_name: "Paladin", level: 44, realm_points: 1284930, guild_name: "Emberwatch" },
+  { name: "Astrid", realm: 2, class_name: "Skald", level: 44, realm_points: 1177410, guild_name: "Frostfang Clan" },
+  { name: "Branwen", realm: 3, class_name: "Druid", level: 44, realm_points: 1092675, guild_name: "Grove of Whispers" },
+  { name: "Isolde", realm: 1, class_name: "Sorcerer", level: 39, realm_points: 1018330, guild_name: "The Ivory Order" },
+  { name: "Gunnar", realm: 2, class_name: "Berserker", level: 44, realm_points: 964215, guild_name: "The Raven Banner" },
+  { name: "Ciaran", realm: 3, class_name: "Blademaster", level: 44, realm_points: 917540, guild_name: "The Blackthorn" },
+  { name: "Merrick", realm: 1, class_name: "Armsman", level: 44, realm_points: 873260, guild_name: "Grey March" },
+  { name: "Freya", realm: 2, class_name: "Runemaster", level: 39, realm_points: 826905, guild_name: "Stormbound" },
+  { name: "Maeve", realm: 3, class_name: "Nightshade", level: 44, realm_points: 788440, guild_name: "Mistcourt" },
+  { name: "Tamsin", realm: 1, class_name: "Infiltrator", level: 39, realm_points: 751120, guild_name: "Crown of Thorns" },
+  { name: "Eirik", realm: 2, class_name: "Thane", level: 44, realm_points: 713880, guild_name: "Ymir's Chosen" },
+  { name: "Oisin", realm: 3, class_name: "Champion", level: 39, realm_points: 682455, guild_name: "Tara's Spear" },
+  { name: "Godric", realm: 1, class_name: "Paladin", level: 34, realm_points: 649030, guild_name: "Emberwatch" },
+  { name: "Ingrid", realm: 2, class_name: "Healer", level: 39, realm_points: 617760, guild_name: "Frostfang Clan" },
+  { name: "Niamh", realm: 3, class_name: "Enchanter", level: 44, realm_points: 588215, guild_name: "Grove of Whispers" },
+  { name: "Rowan", realm: 1, class_name: "Scout", level: 39, realm_points: 561940, guild_name: "The Ivory Order" },
+  { name: "Bjorn", realm: 2, class_name: "Warrior", level: 34, realm_points: 534675, guild_name: "The Raven Banner" },
+  { name: "Tiernan", realm: 3, class_name: "Hero", level: 44, realm_points: 509330, guild_name: "The Blackthorn" },
+  { name: "Lyra", realm: 1, class_name: "Theurgist", level: 34, realm_points: 486120, guild_name: "Grey March" },
+  { name: "Sigurd", realm: 2, class_name: "Shadowblade", level: 44, realm_points: 463905, guild_name: "Stormbound" },
+  { name: "Aibhne", realm: 3, class_name: "Bard", level: 39, realm_points: 441670, guild_name: "Mistcourt" },
+  { name: "Kenric", realm: 1, class_name: "Reaver", level: 44, realm_points: 421385, guild_name: "Crown of Thorns" },
+  { name: "Dagmar", realm: 2, class_name: "Spiritmaster", level: 34, realm_points: 402940, guild_name: "Ymir's Chosen" },
+  { name: "Lorcan", realm: 3, class_name: "Valewalker", level: 39, realm_points: 385215, guild_name: "Tara's Spear" },
+  { name: "Nessa", realm: 1, class_name: "Cleric", level: 39, realm_points: 367880, guild_name: "Emberwatch" },
+  { name: "Halvard", realm: 2, class_name: "Savage", level: 44, realm_points: 351240, guild_name: "Frostfang Clan" },
+  { name: "Grainne", realm: 3, class_name: "Mentalist", level: 34, realm_points: 335975, guild_name: "Grove of Whispers" },
+  { name: "Osric", realm: 1, class_name: "Mercenary", level: 34, realm_points: 320860, guild_name: "The Ivory Order" },
+  { name: "Solveig", realm: 2, class_name: "Shaman", level: 39, realm_points: 306445, guild_name: "The Raven Banner" },
+  { name: "Fionn", realm: 3, class_name: "Ranger", level: 44, realm_points: 293120, guild_name: "The Blackthorn" },
+  { name: "Elowen", realm: 1, class_name: "Wizard", level: 34, realm_points: 280375, guild_name: "Grey March" },
+  { name: "Kettil", realm: 2, class_name: "Bonedancer", level: 39, realm_points: 268940, guild_name: "Stormbound" },
+  { name: "Orla", realm: 3, class_name: "Warden", level: 34, realm_points: 257680, guild_name: "Mistcourt" },
+  { name: "Cedric", realm: 1, class_name: "Friar", level: 39, realm_points: 246315, guild_name: "Crown of Thorns" },
+  { name: "Ragnhild", realm: 2, class_name: "Valkyrie", level: 44, realm_points: 235880, guild_name: "Ymir's Chosen" },
+  { name: "Deirdre", realm: 3, class_name: "Animist", level: 34, realm_points: 225470, guild_name: "Tara's Spear" },
+  { name: "Yara", realm: 1, class_name: "Cabalist", level: 34, realm_points: 215930, guild_name: "Emberwatch" },
+  { name: "Njal", realm: 2, class_name: "Hunter", level: 39, realm_points: 206780, guild_name: "Frostfang Clan" },
+  { name: "Roisin", realm: 3, class_name: "Eldritch", level: 44, realm_points: 198140, guild_name: "Grove of Whispers" },
+  { name: "Perrin", realm: 1, class_name: "Minstrel", level: 34, realm_points: 189905, guild_name: "The Ivory Order" },
+  { name: "Liv", realm: 2, class_name: "Warlock", level: 34, realm_points: 182370, guild_name: "The Raven Banner" },
+  { name: "Eamon", realm: 3, class_name: "Blademaster", level: 39, realm_points: 175220, guild_name: "The Blackthorn" },
+  { name: "Brynn", realm: 1, class_name: "Heretic", level: 34, realm_points: 168490, guild_name: "Grey March" },
+  { name: "Osla", realm: 2, class_name: "Healer", level: 34, realm_points: 161830, guild_name: "Stormbound" },
+  { name: "Sionn", realm: 3, class_name: "Nightshade", level: 39, realm_points: 155460, guild_name: "Mistcourt" },
+  { name: "Dain", realm: 1, class_name: "Necromancer", level: 34, realm_points: 149275, guild_name: "Crown of Thorns" },
+  { name: "Thorvald", realm: 2, class_name: "Berserker", level: 34, realm_points: 143680, guild_name: "Ymir's Chosen" },
+  { name: "Aoife", realm: 3, class_name: "Champion", level: 34, realm_points: 138340, guild_name: "Tara's Spear" },
+  { name: "Faelan", realm: 1, class_name: "Mauler", level: 39, realm_points: 133190, guild_name: "Emberwatch" },
+  { name: "Jorunn", realm: 2, class_name: "Runemaster", level: 34, realm_points: 128450, guild_name: "Frostfang Clan" },
+].sort((a, b) => b.realm_points - a.realm_points);
 
+function init() {
   document.getElementById("content").hidden = true;
   document.getElementById("live").hidden = false;
-  document.getElementById("leaderboard").innerHTML = table(board);
+  document.getElementById("leaderboard").innerHTML = table(ROSTER);
 
-  try {
-    const pop = await rest("realm_population?select=realm,characters");
-    const by = { 1: 0, 2: 0, 3: 0 }; for (const r of pop) by[r.realm] = r.characters;
-    document.getElementById("pop-bars").innerHTML = bar("alb","Albion",by[1]) + bar("mid","Midgard",by[2]) + bar("hib","Hibernia",by[3]);
-  } catch {}
+  document.getElementById("pop-bars").innerHTML =
+    bar("alb", "Albion", POPULATION[1]) + bar("mid", "Midgard", POPULATION[2]) + bar("hib", "Hibernia", POPULATION[3]);
 
   let t;
   document.getElementById("q").addEventListener("input", (e) => {
-    clearTimeout(t); const q = e.target.value.trim(); const out = document.getElementById("search-results");
+    clearTimeout(t); const q = e.target.value.trim().toLowerCase(); const out = document.getElementById("search-results");
     if (q.length < 2) { out.innerHTML = ""; return; }
-    t = setTimeout(async () => {
-      try {
-        const list = await rest(`leaderboard?select=name,realm,class_name,level,realm_points,guild_name&name=ilike.*${encodeURIComponent(q)}*&order=realm_points.desc&limit=20`);
-        out.innerHTML = list.length ? table(list) : '<div class="scroll">No champion by that name.</div>';
-      } catch { out.innerHTML = ""; }
-    }, 250);
+    t = setTimeout(() => {
+      const list = ROSTER.filter((c) => c.name.toLowerCase().includes(q)).slice(0, 20);
+      out.innerHTML = list.length ? table(list) : '<div class="scroll">No champion by that name.</div>';
+    }, 150);
   });
 }
 init();
