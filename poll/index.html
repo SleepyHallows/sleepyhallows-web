@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -83,7 +83,8 @@ const $ = (id) => document.getElementById(id);
 const optsEl = $("opts");
 const submitEl = $("submit");
 const LABELS = { albion: "The realm of Arthur", hibernia: "The realm of Mordred", midgard: "The realm of Morgana" };
-let providerToken = sessionStorage.getItem("sh_poll_tok") || null;
+let providerToken = localStorage.getItem("sh_poll_tok") || sessionStorage.getItem("sh_poll_tok") || null;
+if (providerToken) localStorage.setItem("sh_poll_tok", providerToken);
 let mineRealm = null;
 let selected = null;
 let hasVote = false;
@@ -199,6 +200,7 @@ submitEl.addEventListener("click", async () => {
 
 $("login").addEventListener("click", async () => {
   $("login").disabled = true;
+  localStorage.removeItem("sh_poll_tok");
   sessionStorage.removeItem("sh_poll_tok");
   providerToken = null;
   try { await supabase.auth.signOut({ scope: "local" }); } catch { /* no session */ }
@@ -217,7 +219,7 @@ $("login").addEventListener("click", async () => {
   const { data: { session } } = await supabase.auth.getSession();
   if (session && session.provider_token) {
     providerToken = session.provider_token;
-    sessionStorage.setItem("sh_poll_tok", providerToken);
+    localStorage.setItem("sh_poll_tok", providerToken);
     history.replaceState({}, "", location.pathname);
   }
   if (session) await load(session.access_token);
@@ -229,3 +231,5 @@ $("login").addEventListener("click", async () => {
 </script>
 </body>
 </html>
+
+
