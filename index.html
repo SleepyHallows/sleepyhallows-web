@@ -22,6 +22,7 @@
     <a href="/herald/">Herald</a>
     <a href="/chronicle/">Chronicle</a>
     <a href="/enter/">Enter</a>
+    <a href="/poll/">Poll</a>
     <a class="discord" href="https://discord.gg/sleepyhallows">Discord</a>
   </nav>
 </header>
@@ -85,6 +86,46 @@
      Camelot you remember, rebuilt on an original Unreal&nbsp;Engine&nbsp;5 client. A freeshard, in early alpha.</p>
 
   <div class="wrap gut">
+    <section class="dev-news" id="developer-news" aria-labelledby="dev-news-heading">
+      <div class="section-h">
+        <h2 id="dev-news-heading">Developer News</h2>
+        <p>First looks from the forge</p>
+      </div>
+      <article class="dev-card">
+        <div class="dev-head">
+          <div>
+            <p class="dev-kicker"><span class="ember"></span>Work in Progress &middot; Dungeon Preview</p>
+            <h3>Muire Tomb &mdash; Unreal Engine 5 Walkthrough</h3>
+          </div>
+          <span class="dev-date">December 2026</span>
+        </div>
+        <div class="dev-stage">
+          <video id="devVideo" controls playsinline preload="metadata" poster="/media/muire-tomb-poster.jpg" aria-label="Muire Tomb work in progress dungeon walkthrough in Unreal Engine 5">
+            <source src="/media/muire-tomb-wip.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="dev-play" id="devPlay" aria-label="Play Muire Tomb walkthrough video">
+            <span class="dev-play-ring">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+            </span>
+            <span class="dev-play-cap">Watch Walkthrough &middot; 0:30</span>
+          </button>
+        </div>
+        <div class="dev-foot">
+          <div>
+            <p class="dev-copy">Step beneath the hills of Hibernia: carved Celtic interlace arches, vaulted crypt halls, a sunken spiral stairwell, and candlelit shrines rebuilt from the ground up in Unreal&nbsp;Engine&nbsp;5.</p>
+            <div class="dev-meta">
+              <span class="dev-tag hib">Hibernia Dungeon</span>
+              <span class="dev-tag">Unreal Engine 5</span>
+              <span class="dev-tag">In-Engine Footage</span>
+            </div>
+          </div>
+          <div class="dev-cta">
+            <a class="btn" href="/poll/">Vote in Realm Poll</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <div class="section-h"><h2>The Three Realms</h2><p>Choose your allegiance</p></div>
     <div class="realms">
       <div class="realm alb">
@@ -120,5 +161,15 @@
 
 <footer class="foot gut">Sleepy Hallows &middot; a Dark Age of Camelot freeshard in Unreal Engine</footer>
 <script type="module" src="/app.js"></script>
+<script>
+(() => {
+  const v = document.getElementById("devVideo");
+  const btn = document.getElementById("devPlay");
+  if (!v || !btn) return;
+  btn.addEventListener("click", () => { btn.classList.add("is-hidden"); v.play().catch(() => {}); });
+  v.addEventListener("play", () => btn.classList.add("is-hidden"));
+  v.addEventListener("ended", () => btn.classList.remove("is-hidden"));
+})();
+</script>
 </body>
 </html>
