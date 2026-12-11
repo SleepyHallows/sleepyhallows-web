@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronicle &mdash; Sleepy Hallows</title>
-<meta name="description" content="News for Sleepy Hallows, a Dark Age of Camelot freeshard in Unreal Engine: the Alpha 1 finale on Saturday, December 5, Alpha 3 and the shard roadmap.">
+<meta name="description" content="Latest dispatches from Sleepy Hallows: Muire Tomb Unreal Engine 5 walkthrough, the live Realm Council Poll, Alpha 3 testing details, and shard milestones.">
 <link rel="canonical" href="https://sleepyhallows.com/chronicle/">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/chronicle/chronicle.css">
 </head>
 <body>
 <header class="nav gut">
@@ -25,124 +26,94 @@
   </nav>
 </header>
 
-<div class="page-head gut">
-  <h1>The Chronicle</h1>
-  <p>Dispatches from the frontier</p>
-</div>
+<main class="chron-wrap gut">
+  <section class="chron-hero">
+    <div class="chron-live"><i class="live-orb" aria-hidden="true"></i>Alpha 3 Currently Live</div>
+    <h1>The Chronicle</h1>
+    <p>Dispatches from the frontier &mdash; newest updates first.</p>
+  </section>
 
-<main class="wrap gut" style="padding-bottom:40px">
-  <article class="post">
-    <div class="date">December 3, 2026</div>
-    <h3>Alpha 1 Finale &mdash; Saturday, December 5</h3>
-    <p>Alpha&nbsp;1 ends Saturday with a final event, and it launches <strong>Alpha&nbsp;3</strong>, our final alpha phase.
-       Alpha&nbsp;2 is being skipped.</p>
-    <ul>
-      <li><strong>Schedule (Pacific):</strong> the server opens at 7:00&nbsp;AM &middot; the event runs
-          9:00&nbsp;AM&ndash;3:00&nbsp;PM &middot; at 3:00&nbsp;PM the server restarts, then Alpha&nbsp;3 releases. Everyone
-          starts in Fintain; you flag for PvP once the tutorial is complete.</li>
-      <li><strong>Founders rewards:</strong> everyone who plays the event receives the Founders Cloak (5% XP bonus, stored in
-          your heirloom journal) and the &ldquo;Founder&rdquo; title. Both are unobtainable after the event, with one more
-          chance to earn the cloak through recruit-a-friend before beta.</li>
-      <li><strong>Alpha&nbsp;3:</strong> the level cap rises to 44, starting after Saturday&rsquo;s server restart.
-        <ul>
-          <li>24/7 testing from Saturday; beta is expected in about three weeks.</li>
-          <li>All characters, levels and realm points carry over to live &mdash; no wipes, no seasons. Realm rank above 3.6
-              resets to 3.6 when beta ends.</li>
-          <li>All zones, dungeons, battlegrounds and raids are in &mdash; testers needed.</li>
-          <li>The quest helper and taxis are in &mdash; testers needed.</li>
-          <li>Character customization is expanded, and the race models are improved since Alpha&nbsp;1.</li>
-        </ul>
-      </li>
-      <li><strong>In development:</strong> weather, sky, water, roofs, walls and ground; full Unreal&nbsp;Engine&nbsp;5
-          dungeon remakes (original mapping kept); boss remodels; and three new lore-driven fate classes based on Morgana,
-          Mordred and King Arthur, rolled out gradually and built to open new battleground strategy. We&rsquo;re preserving
-          DAoC&rsquo;s traditions, art style and charm.</li>
-      <li><strong>Welcome aboard:</strong> Ethan (former senior developer on DAoC, EverQuest and Ultima Online) and Chan
-          (former Guild Wars&nbsp;2 developer).</li>
-      <li><strong>XP rates</strong> during the alpha are not final &mdash; we need your feedback in the Discord.</li>
-    </ul>
-  </article>
+  <section class="shard-facts" aria-label="Current shard status">
+    <div class="fact">
+      <span class="fact-k">Current Phase</span>
+      <span class="fact-v">Alpha 3 &middot; Cap 44</span>
+    </div>
+    <div class="fact">
+      <span class="fact-k">Server Hours</span>
+      <span class="fact-v">Open 24/7</span>
+    </div>
+    <div class="fact">
+      <span class="fact-k">Progress</span>
+      <span class="fact-v">Carries to Launch</span>
+    </div>
+    <div class="fact">
+      <span class="fact-k">Launcher</span>
+      <span class="fact-v">v0.2.17 (Auto-Update)</span>
+    </div>
+  </section>
 
-  <article class="post">
-    <div class="date">Server hours &middot; Pacific time</div>
-    <h3>When the realms are open</h3>
-    <ul>
-      <li><strong>Thursday, December 3 and Friday, December 4:</strong> 1:00&ndash;7:00&nbsp;PM.</li>
-      <li><strong>Saturday, December 5 &mdash; Alpha 1 Finale:</strong> the server opens at 7:00&nbsp;AM; the event runs
-          9:00&nbsp;AM&ndash;3:00&nbsp;PM; at 3:00&nbsp;PM the server restarts and Alpha&nbsp;3 releases.</li>
-      <li><strong>Alpha&nbsp;3:</strong> open testing 24/7 from launch, depending on what the developers need. Closed hours
-          are announced in #announcements on the Discord, and rolling restarts are expected during the first week.</li>
-    </ul>
-    <p class="muted" style="font-style:italic">Schedules may change &mdash; watch #announcements on the Discord.</p>
-  </article>
+  <div class="dispatches">
+    <article class="dispatch featured">
+      <div class="dispatch-meta">
+        <span class="d-date">December 10, 2026</span>
+        <span class="d-pill">Latest</span>
+      </div>
+      <h2>Muire Tomb UE5 Walkthrough &amp; Realm Council Poll</h2>
+      <p>Two new community updates are live on the website today:</p>
+      <ul>
+        <li><strong>Muire Tomb &mdash; Work-in-Progress Walkthrough:</strong> Watch our first in-engine Unreal&nbsp;Engine&nbsp;5 preview of Hibernia&rsquo;s rebuilt Muire Tomb crypt &mdash; featuring carved Celtic interlace arches, vaulted halls, the sunken spiral stairwell, and candlelit shrines &mdash; right on the homepage under <a href="/#developer-news">Developer News</a>.</li>
+        <li><strong>Realm Council Poll Now Open:</strong> Discord members who have logged into the game can cast a weighted ballot to decide which realm receives a new lore-driven class first &mdash; <strong>The Realm of Arthur (Albion)</strong>, <strong>The Realm of Mordred (Hibernia)</strong>, or <strong>The Realm of Morgana (Midgard)</strong>. Voting closes <strong>Monday, December 14 at 8:00&nbsp;AM Pacific</strong>.</li>
+      </ul>
+      <div class="dispatch-actions">
+        <a class="btn primary" href="/poll/">Vote in Realm Poll</a>
+        <a class="btn" href="/#developer-news">Watch Muire Tomb Preview</a>
+      </div>
+    </article>
 
-  <article class="post">
-    <div class="date">Shard roadmap &middot; updated December 1, 2026</div>
-    <h3>Alpha 2 skipped &mdash; straight on to Alpha 3</h3>
-    <p>We&rsquo;re opening the world in carefully planned phases, so players can experience combat early while helping shape
-       the future of the server. Dark Age of Camelot&rsquo;s identity will be preserved through all changes. Our developers
-       worked hard enough to skip Alpha&nbsp;2 entirely, and the reports in #bug-reports are helping us develop the server
-       faster.</p>
-    <ul>
-      <li><strong>Alpha 1 &mdash; Fintain Invasion</strong> (began Thursday, November 19): level cap 15, RR cap 1.6. It ends
-          with the finale event on Saturday, December&nbsp;5.
-        <ul>
-          <li>All existing classes are playable except Animist; Occultist is playable but experimental; group heal is
-              disabled.</li>
-          <li>Fintain is free-for-all PvP: you can attack members of any realm, including your own. Players who have not
-              completed the tutorial are protected from PvP.</li>
-          <li>Parties are capped at 2 players.</li>
-          <li>Bounty Points (BP) come from defeating monsters, tutorial quests and PvP. Spend them on battleground equipment
-              from the custom vendors in Fintain, in the house behind Kilroy (the tutorial quest giver).</li>
-        </ul>
-      </li>
-      <li><strong>Alpha 2 &mdash; Cotswold Invasion:</strong> skipped.</li>
-      <li><strong>Alpha 3 &mdash; The Battlegrounds</strong>, the final alpha phase: releases Saturday, December 5, right after
-          the Alpha&nbsp;1 finale (server restart at 3:00&nbsp;PM Pacific; the cloak is awarded after the restart). Level
-          cap 44.
-        <ul>
-          <li>The battlegrounds are working and need testers.</li>
-          <li>All zones, dungeons and raids are integrated into the game.</li>
-          <li>Testing is open 24/7, depending on developer needs; any closed hours are announced in advance.</li>
-          <li><strong>Reward:</strong> Alpha&nbsp;3 testers receive a free level 50 boost during the final week of beta, if
-              they level 1&ndash;44 during Alpha&nbsp;3.</li>
-          <li><strong>Quests:</strong> nearly all integrated into the game, with a new quest-helper system.</li>
-          <li><strong>Quality of life:</strong> numerous improvements, balanced with respect for the traditions and integrity
-              of the game.</li>
-          <li><strong>Graphics:</strong> improved ray tracing, shadows, weather, architecture and NPC models roll out every
-              week, and graphics for lower-end PCs keep being optimized.</li>
-          <li><strong>Dungeons &amp; raids:</strong> the original graphics of the dungeons and a few raids can&rsquo;t be
-              saved, so we&rsquo;re releasing full remakes that keep only the NPCs and the instance mapping.</li>
-        </ul>
-      </li>
-    </ul>
-    <p class="muted" style="font-style:italic">Phase dates and features depend on testing results and development
-       readiness. Your participation and feedback directly shape the server.</p>
-  </article>
+    <article class="dispatch">
+      <div class="dispatch-meta">
+        <span class="d-date">December 5, 2026</span>
+        <span class="d-pill live">Current Phase</span>
+      </div>
+      <h2>Alpha 3 Is Live: The Battlegrounds</h2>
+      <p>Following the Alpha&nbsp;1 finale event on December&nbsp;5 (where participants earned the heirloom <strong>Founders Cloak</strong> and <strong>Founder</strong> title), we skipped Alpha&nbsp;2 and launched straight into <strong>Alpha&nbsp;3</strong>, our final alpha phase before beta.</p>
+      <ul>
+        <li><strong>Open 24/7 Testing &amp; Level Cap 44:</strong> The realms are open 24/7, with any planned maintenance or rolling restarts announced in <strong>#announcements</strong> on Discord. Beta is expected in roughly three weeks.</li>
+        <li><strong>Permanent Character Progress:</strong> Your characters, levels, and realm points are never wiped and carry directly into launch &mdash; no wipes and no seasons. (Realm rank above 3.6 resets to 3.6 when beta ends.)</li>
+        <li><strong>Alpha 3 Tester Reward:</strong> Testers who level 1&ndash;44 during Alpha&nbsp;3 receive a free level 50 boost during the final week of beta.</li>
+        <li><strong>World &amp; Systems Live for Testing:</strong> All zones, dungeons, battlegrounds, and raids are integrated, alongside the new quest-helper system, taxis, expanded character customization, and improved race models. XP rates during alpha are not final &mdash; share feedback in Discord.</li>
+        <li><strong>In Active Development:</strong> Weekly graphical upgrades (ray tracing, shadows, weather, sky, water, architecture, and lower-end PC optimization), full Unreal&nbsp;Engine&nbsp;5 dungeon &amp; raid remakes keeping original NPCs and mapping, boss remodels, and three new lore-driven fate classes based on Arthur, Mordred, and Morgana.</li>
+        <li><strong>Welcome Aboard:</strong> Ethan (former senior developer on DAoC, EverQuest, and Ultima Online) and Chan (former Guild Wars&nbsp;2 developer) have joined the team.</li>
+        <li><strong>Fair Play Policy:</strong> One account per person; no cheats, hacks, VPNs, or virtual machines (enforced by anti-cheat).</li>
+      </ul>
+      <div class="dispatch-actions">
+        <a class="btn primary" href="/enter/">Download &amp; Play Alpha 3</a>
+        <a class="btn" href="https://discord.gg/X5FpCJCWA">Join the Discord</a>
+      </div>
+    </article>
+  </div>
 
-  <article class="post">
-    <div class="date">November 19, 2026</div>
-    <h3>Alpha 1 is live: new launcher required</h3>
-    <p>We released a new version of the game (0.2.9). The old launcher can no longer log in, so everyone needs the new
-       download once &mdash; follow the steps under &ldquo;Have a launcher older than 0.2.9?&rdquo; on the
-       <a href="/enter/">Enter</a> page. From then on, updates are automatic: when we release a fix, the launcher shows
-       <strong>Install update</strong>, and one click downloads only what changed.</p>
-  </article>
+  <div class="archive-sep">Completed Alpha 1 Milestones</div>
 
-  <article class="post">
-    <div class="date">November 18, 2026</div>
-    <h3>Alpha 1 &middot; Week 1 &mdash; The Hibernia Invasion</h3>
-    <p>Your progress is permanent: every realm point and every level you earn in Alpha&nbsp;1 carries forward to launch, and
-       your characters will never be wiped. Play clean: no cloaking, cheats, hacks or VPNs of any kind (our anti-cheat
-       detects them and disconnects you), one account per person, and no virtual machines (using one gets you banned).</p>
-  </article>
+  <div class="dispatches">
+    <article class="dispatch archived">
+      <div class="dispatch-meta">
+        <span class="d-date">November 19, 2026</span>
+        <span class="d-pill archive">Completed</span>
+      </div>
+      <h2>Alpha 1 Launch &amp; Self-Updating Launcher</h2>
+      <p>Alpha&nbsp;1 opened in Fintain (level cap 15) alongside launcher v0.2.9, introducing automatic delta updates so future patches download only what changed with one click on <strong>Install update</strong>. Returning testers still on a build older than 0.2.9 can grab the current launcher on the <a href="/enter/">Enter</a> page.</p>
+    </article>
 
-  <article class="post">
-    <div class="date">November 17, 2026</div>
-    <h3>The first realms open</h3>
-    <p>The shard opened for its first stress test. This is an early alpha &mdash; what you see is not the final game. Join
-       through the Discord, raise a character in Fintain, and tell us what breaks.</p>
-  </article>
+    <article class="dispatch archived">
+      <div class="dispatch-meta">
+        <span class="d-date">November 17, 2026</span>
+        <span class="d-pill archive">Completed</span>
+      </div>
+      <h2>The First Realms Open</h2>
+      <p>Sleepy Hallows opened its gates for its very first community stress test in Fintain, kicking off early alpha development and player feedback on Discord.</p>
+    </article>
+  </div>
 </main>
 
 <footer class="foot gut">Sleepy Hallows &middot; The Chronicle</footer>
