@@ -483,13 +483,46 @@
 .roster-card.mid::before { background: var(--mid); }
 .roster-card.hib::before { background: var(--hib); }
 
-.roster-card:hover:not(:disabled) {
+.roster-card:hover:not(:disabled, .is-preview) {
   border-color: var(--gold);
   background: var(--stone2);
 }
 
 .roster-card.is-disabled {
   border-style: dashed;
+  border-color: #5c5955;
+  cursor: not-allowed;
+  background: linear-gradient(110deg, #1b1a1a, #100f10);
+}
+
+.roster-card.is-disabled .roster-name {
+  letter-spacing: .18em;
+}
+
+.roster-card.is-disabled .roster-name,
+.roster-card.is-disabled .roster-meta,
+.t-select option:disabled {
+  color: #aaa7a3;
+}
+
+/* Use the same veiled illustration as the class story. */
+.roster-card.is-preview,
+.armory-art {
+  background: linear-gradient(90deg, #121214 22%, rgba(18,18,20,.85) 46%, transparent 77%),
+    url("/class-reveal/art/order-shadow.webp") right 27% / 65% auto no-repeat, #121214;
+}
+
+.roster-card.is-preview {
+  border-color: #8c7141;
+}
+
+.roster-card.is-preview:hover:not(:disabled) {
+  border-color: var(--gold2);
+  filter: brightness(1.16);
+}
+
+.roster-card.is-preview .roster-meta {
+  color: var(--gold2);
 }
 
 .roster-name {
@@ -897,6 +930,38 @@ button.chip[aria-selected="true"] {
 .line-card.is-unavailable {
   border-style: dashed;
   background: rgba(21, 18, 14, .55);
+}
+
+.unreleased-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 19px 15px;
+  border-color: #3c3b3e;
+  border-left-color: #5b595d;
+  background: linear-gradient(110deg, #1c1b1ef2, #131316ed);
+  color: #aaa8ac;
+}
+
+.unreleased-line .line-name {
+  color: inherit;
+}
+
+.release-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 .7rem var(--display);
+  letter-spacing: .07em;
+}
+
+.release-lock::before {
+  content: "";
+  width: 13px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17' stroke='%23aaa8ac' stroke-width='1.4' fill='none'%3E%3Crect x='1.5' y='7' width='11' height='9' rx='1.5'/%3E%3Cpath d='M3.5 7V5a3.5 3.5 0 0 1 7 0v2M7 10v3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .line-head {
@@ -1495,6 +1560,57 @@ button.chip[aria-selected="true"] {
 .base-head {
   margin-bottom: 12px;
 }
+
+.base-col.armory-preview {
+  overflow: hidden;
+  padding: 0;
+}
+
+.armory-art {
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.armory-art h2 {
+  color: var(--parch);
+  font-size: 1.65rem;
+}
+
+.armory-art a {
+  font-size: 1rem;
+  color: var(--gold2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.armory-preview > p {
+  margin: 12px 16px;
+  font-size: 1.03rem;
+  line-height: 1.38;
+}
+
+.royal-weapon summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--parch);
+  cursor: pointer;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.25;
+  outline-offset: -3px;
+}
+
+.royal-weapon summary::-webkit-details-marker { display: none; }
+.royal-weapon summary:focus-visible { outline-offset: -3px; }
+.royal-weapon summary::after { content: "▾"; color: var(--gold2); }
+.royal-weapon[open] summary::after { transform: rotate(180deg); }
+.royal-weapon summary:hover,
+.royal-weapon[open] summary { background: #c9a44c12; color: var(--gold2); }
+.royal-echo { display: block; color: #bdb5a5; font-size: .91rem; }
 
 .base-eyebrow,
 .realm-eyebrow {

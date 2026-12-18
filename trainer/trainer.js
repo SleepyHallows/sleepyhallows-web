@@ -2,6 +2,12 @@
 
 const INDEX_URL = "/trainer/data/index.json";
 const CLASS_URL_PREFIX = "/trainer/data/classes/";
+// Staged reveals live outside the server export. Only published classes get a route.
+const REVEALS = [
+  { realm: "alb", id: "guardian", name: "Guardian", preview: true },
+  { realm: "mid", name: "???" },
+  { realm: "hib", name: "???" }
+];
 const CLASS_ID_RE = /^[a-z0-9_]{1,32}$/;
 const LINE_KEY_RE = /^[a-z0-9_]{1,48}$/;
 const RA_KEY_RE = /^[a-z0-9_]{1,64}$/;
@@ -62,6 +68,10 @@ const dom = {
   realmJump: document.getElementById("realm-jump"),
   realmJumpChip: document.getElementById("realm-jump-chip"),
   realmJumpSummary: document.getElementById("realm-jump-summary"),
+  baselineJump: document.getElementById("baseline-jump"),
+  baselinePanel: document.getElementById("baseline-panel"),
+  armoryPreview: document.getElementById("armory-preview"),
+  royalWeapons: document.getElementById("royal-weapons"),
   baselineJumpSummary: document.getElementById("baseline-jump-summary"),
   specSub: document.getElementById("spec-sub"),
   expandToggleBtn: document.getElementById("expand-toggle-btn"),
@@ -869,7 +879,7 @@ function buildHashString() {
   if (specTokens.length > 0) {
     parts.push("s=" + specTokens.join("-"));
   }
-  if (state.realmLevel > 0) {
+  if (state.classData.rvr && state.realmLevel > 0) {
     parts.push("rr=" + state.realmLevel);
   }
   if (state.classData.rvr && Array.isArray(state.classData.rvr.abilities)) {
@@ -1134,16 +1144,21 @@ function updateRealmTabsUI(focusActive = false) {
   }
 }
 
+function rosterClasses() {
+  return [...REVEALS, ...state.index.classes].filter((c) => c.realm === state.realm);
+}
+
 function populateClassSelect() {
   const realmObj = state.realmById.get(state.realm);
   const realmName = realmObj ? realmObj.name : "Realm";
-  const realmClasses = state.index.classes.filter((c) => c.realm === state.realm);
 
   const placeholder = el("option", {
     value: "",
     text: "Choose " + (/^[AEIOU]/.test(realmName) ? "an " : "a ") + realmName + " class\u2026"
   });
-  const opts = realmClasses.map((c) => el("option", { value: c.id, text: c.name }));
+  const opts = rosterClasses().map((c) =>
+    el("option", { value: c.id || "unrevealed", text: c.name, disabled: !c.id })
+  );
   dom.classSelect.replaceChildren(placeholder, ...opts);
   dom.classSelect.disabled = false;
 
@@ -1157,8 +1172,8 @@ function updateClassMetaBadge(clsInfo) {
     dom.classMeta.textContent = "";
     return;
   }
-  dom.classMeta.textContent = clsInfo.baseClass || "";
-  dom.classMeta.hidden = !clsInfo.baseClass;
+  dom.classMeta.textContent = clsInfo.preview ? "Preview" : clsInfo.baseClass || "";
+  dom.classMeta.hidden = !dom.classMeta.textContent;
 }
 
 function renderRoster() {
@@ -1166,17 +1181,20 @@ function renderRoster() {
   const realmName = realmObj ? realmObj.name : "Realm";
   dom.rosterHeading.textContent = realmName + " Classes";
 
-  const realmClasses = state.index.classes.filter((c) => c.realm === state.realm);
-  const cards = realmClasses.map((cls) =>
+  const cards = rosterClasses().map((cls) =>
     el(
       "button",
       {
         type: "button",
-        className: "roster-card " + cls.realm,
-        on: { click: () => selectClass(cls.id) }
+        className: "roster-card " + cls.realm + (!cls.id ? " is-disabled" : cls.preview ? " is-preview" : ""),
+        disabled: !cls.id,
+        on: cls.id ? { click: () => selectClass(cls.id) } : null
       },
       el("span", { className: "roster-name", text: cls.name }),
-      el("span", { className: "roster-meta", text: cls.baseClass || "" })
+      el("span", {
+        className: "roster-meta",
+        text: !cls.id ? "Unrevealed" : cls.preview ? "Class Reveal" : cls.baseClass || ""
+      })
     )
   );
   dom.rosterGrid.replaceChildren(...cards);
@@ -1202,6 +1220,7 @@ function openRosterForRealm(realmId, { focusTab = false, clearUrl = true } = {})
 
   dom.workspace.hidden = true;
   dom.roster.hidden = false;
+  updateDataNote(false);
   if (clearUrl) syncUrlHash();
 }
 
@@ -1997,6 +2016,13 @@ function buildSpecCards() {
     fragment.appendChild(cardEl);
   }
 
+  // A locked title has no item data, rank controls, state, or share-link key.
+  for (const name of state.classData.lockedLines || []) {
+    fragment.appendChild(el("article", { className: "line-card unreleased-line", "aria-disabled": "true" },
+      el("h3", { className: "line-name", text: name }),
+      el("span", { className: "release-lock", text: "Unreleased" })
+    ));
+  }
   dom.specList.replaceChildren(fragment);
 }
 
@@ -2018,7 +2044,7 @@ function updateExpandAllButton() {
       if (state.openLines.has(key)) openCount++;
     }
   }
-  dom.expandToggleBtn.hidden = expandable === 0;
+  dom.expandToggleBtn.hidden = expandable === 0 || (expandable === 1 && !!state.classData.lockedLines?.length);
   dom.expandToggleBtn.textContent =
     expandable > 0 && openCount === expandable ? "Collapse all" : "Expand all";
 }
@@ -2339,6 +2365,27 @@ function updateSingleSpecCard(line, budget) {
   } else {
     view.dividerEl.hidden = true;
   }
+}
+
+// Let visitors inspect the royal weapons before spending any points.
+function buildArmoryPreview() {
+  const armory = state.classData.specLines.find((line) => line.key === "spirit_armory");
+  const weapons = armory.items.filter((item) => item.echo);
+  dom.royalWeapons.replaceChildren(...weapons.map((item) => {
+    const content = el("div", { className: "detail-panel" });
+    populateDetailPanel(content, item, { specLine: armory });
+    return el("details", { className: "royal-weapon" },
+      el("summary", null,
+        createGameIcon(item),
+        el("span", null,
+          el("strong", { text: item.name }),
+          el("span", { className: "royal-echo", text: item.echo })
+        ),
+        el("span", { className: "req-badge", text: "R" + item.req })
+      ),
+      content
+    );
+  }));
 }
 
 // --- Baseline Timeline (Merged Abilities + Baseline Spell Lines) ---
@@ -2833,6 +2880,8 @@ function buildRealmSection() {
   if (!realmData || !Array.isArray(realmData.abilities)) {
     dom.realmSection.hidden = true;
     dom.realmJump.hidden = true;
+    dom.raMhPts.hidden = true;
+    dom.raMhFitBtn.hidden = true;
     return;
   }
 
@@ -3502,8 +3551,11 @@ function updateWorkspaceUI() {
   // Review round 11 (Carbon): the phone bar's frame turns red for either build; each readout only for its own.
   dom.mhPts.classList.toggle("is-over", isOver);
 
-  dom.specSub.textContent =
-    "Spend specialization points up to Rank " + maxSpec + " (Level " + lvlStr + ")";
+  const revealed = state.classData.specLines.length;
+  const pending = state.classData.lockedLines?.length || 0;
+  dom.specSub.textContent = pending
+    ? revealed + " of " + (revealed + pending) + " specializations revealed · Rank " + maxSpec + " cap"
+    : "Spend specialization points up to Rank " + maxSpec + " (Level " + lvlStr + ")";
 
   const trained = [];
   state.classData.specLines.forEach((line, index) => {
@@ -3537,7 +3589,7 @@ function updateWorkspaceUI() {
     if (lvl > 0) trainedRa.push({ ab, level: lvl });
   }
 
-  if (rBudget.rl > 0 || trainedRa.length > 0) {
+  if (state.classData.rvr && (rBudget.rl > 0 || trainedRa.length > 0)) {
     const raPart =
       trainedRa.length > 0
         ? rBudget.rlText + ": " + trainedRa.map((t) => t.ab.name + " " + t.level).join(", ")
@@ -3551,7 +3603,7 @@ function updateWorkspaceUI() {
     updateSingleSpecCard(line, budget);
   }
   updateExpandAllButton();
-  renderBaselineTimeline(charLevel, false);
+  if (!dom.baselinePanel.hidden) renderBaselineTimeline(charLevel, false);
   updateRealmSectionUI(rBudget);
 }
 
@@ -3676,7 +3728,13 @@ function mountClassData(classData, routeOpts = {}) {
     state.baselineFilter = "all";
     state.raFilter = "all";
     buildSpecCards();
-    buildBaselineSection();
+    const isPreview = Boolean(state.classById.get(classData.id)?.preview);
+    dom.baselinePanel.hidden = isPreview;
+    dom.baselineJump.hidden = isPreview;
+    dom.armoryPreview.hidden = !isPreview;
+    updateDataNote(isPreview);
+    if (isPreview) buildArmoryPreview();
+    else buildBaselineSection();
     buildRealmSection();
   }
 
@@ -3727,7 +3785,8 @@ async function selectClass(classId, routeOpts = {}) {
   state.abortCtrl = ctrl;
 
   try {
-    const res = await fetch(CLASS_URL_PREFIX + classId + ".json", { signal: ctrl.signal });
+    const prefix = clsMeta.preview ? "/trainer/reveals/" : CLASS_URL_PREFIX;
+    const res = await fetch(prefix + classId + ".json", { signal: ctrl.signal });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.specLines) || !Array.isArray(data.pointsAtStep)) {
@@ -3957,6 +4016,15 @@ function bindStaticListeners() {
   });
 }
 
+function updateDataNote(isPreview) {
+  const note = document.getElementById("data-note");
+  if (!note) return;
+  note.textContent = isPreview
+    ? "Guardian is a class preview. Abilities and training costs may change before release."
+    : note.dataset.serverNote || "";
+  note.hidden = !note.textContent;
+}
+
 async function boot() {
   observeNavHeight();
   bindStaticListeners();
@@ -3976,15 +4044,15 @@ async function boot() {
       state.realmById.set(r.id, r);
     }
     state.classById.clear();
-    for (const c of data.classes) {
-      state.classById.set(c.id, c);
+    for (const c of [...REVEALS, ...data.classes]) {
+      if (c.id) state.classById.set(c.id, c);
     }
 
     const dataNote = document.getElementById("data-note");
     const exported =
       typeof data.generatedAt === "string" ? new Date(data.generatedAt + "T00:00:00Z") : null;
     if (dataNote && exported && !Number.isNaN(exported.getTime())) {
-      dataNote.textContent =
+      dataNote.dataset.serverNote =
         "Class data exported from the Sleepy Hallows game server on " +
         exported.toLocaleDateString("en-US", {
           year: "numeric",
@@ -3993,7 +4061,7 @@ async function boot() {
           timeZone: "UTC"
         }) +
         ". Where a detail here differs from the in-game tooltip, the game is right.";
-      dataNote.hidden = false;
+      updateDataNote(false);
     }
 
     populateLevelControls();

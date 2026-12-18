@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "guardian",
+  "name": "Guardian",
+  "realm": "alb",
+  "multiplier": 1.5,
+  "pointsAtStep": [0, 2, 5, 9, 14, 23, 33, 45, 58, 73, 89, 107, 126, 147, 169, 193, 218, 245, 273, 303, 334, 367, 401, 437, 474, 513, 553, 595, 638, 683, 729, 777, 826, 877, 929, 983, 1038, 1095, 1153, 1213, 1243, 1304, 1334, 1397, 1428, 1492, 1524, 1590, 1623, 1690, 1723, 1792, 1826, 1896, 1931, 2003, 2039, 2112, 2148, 2223],
+  "lockedLines": [
+    "Spiritblade",
+    "Guardian",
+    "Chronomancy"
+  ],
+  "specLines": [
+    {
+      "key": "spirit_armory",
+      "name": "Spirit Armory",
+      "kind": "weapon",
+      "minCharLevel": 1,
+      "initialRank": 1,
+      "autotrain": false,
+      "items": [
+        {
+          "id": "kings_edge_3",
+          "type": "ability",
+          "req": 3,
+          "name": "King’s Edge",
+          "category": "Passive",
+          "ic": 622,
+          "summary": "+3% damage to opening strikes and royal weapon styles",
+          "description": "The bonus replaces earlier ranks and scales with Spirit Armory alone. Royal Echo is unaffected."
+        },
+        {
+          "id": "royal_12",
+          "type": "spell",
+          "req": 12,
+          "name": "Owain’s Lance of the Fountain",
+          "ic": 707,
+          "kind": "Royal weapon",
+          "echo": "Cold Echo · Movement slow",
+          "summary": "Thrust · Cold Echo · 225 range",
+          "damageType": "Thrust",
+          "range": 225,
+          "target": "One enemy",
+          "duration": "Up to 18s",
+          "description": "Royal Echo calls down hail for 110% of its base damage as Cold and slows the target for 2s. The initial strike and both styles reach 225 units.\nLong Thrust (0.55 GR) → Returning Thrust (0.80 GR).\nCall at 90 Essence to strike immediately. The form drains 5 Essence per second and ends at zero. The two styles cost 10 and 15 Essence respectively, plus 5 endurance each."
+        },
+        {
+          "id": "kings_edge_13",
+          "type": "ability",
+          "req": 13,
+          "name": "King’s Edge",
+          "category": "Passive",
+          "ic": 622,
+          "summary": "+6% damage to opening strikes and royal weapon styles",
+          "description": "The bonus replaces earlier ranks and scales with Spirit Armory alone. Royal Echo is unaffected."
+        },
+        {
+          "id": "royal_16",
+          "type": "spell",
+          "req": 16,
+          "name": "Uther’s Greatsword",
+          "ic": 627,
+          "kind": "Royal weapon",
+          "echo": "Body Echo · Lifesteal",
+          "summary": "Slash · Body Echo · 30% lifesteal on Echo",
+          "damageType": "Slash",
+          "range": 150,
+          "target": "One enemy",
+          "duration": "Up to 18s",
+          "description": "Royal Echo deals 110% of its base damage as Body. Its shadow heals you for 30% of the damage Echo actually deals.\nBrandish (0.60 GR) → Crowning Blow (1.00 GR).\nCall at 90 Essence to strike immediately. The form drains 5 Essence per second and ends at zero. The two styles cost 10 and 15 Essence respectively, plus 5 endurance each."
+        },
+        {
+          "id": "kings_edge_25",
+          "type": "ability",
+          "req": 25,
+          "name": "King’s Edge",
+          "category": "Passive",
+          "ic": 622,
+          "summary": "+9% damage to opening strikes and royal weapon styles",
+          "description": "The bonus replaces earlier ranks and scales with Spirit Armory alone. Royal Echo is unaffected."
+        },
+        {
+          "id": "royal_26",
+          "type": "spell",
+          "req": 26,
+          "name": "Evelake’s White Shield",
+          "ic": 1615,
+          "kind": "Royal weapon",
+          "echo": "Energy Echo · Stun",
+          "summary": "Slash · Energy Echo · Shield and sword",
+          "damageType": "Slash",
+          "range": 150,
+          "target": "One enemy",
+          "duration": "Up to 18s",
+          "description": "After the initial sword strike, bash with the shield and follow with a cut that slows movement by 15% for 3s. Royal Echo deals 110% of base damage as Energy and briefly stuns the enemy. The shield grants no passive block.\nShield Press (Crush, 0.55 GR) → Marching Cut (Slash, 0.75 GR).\nCall at 90 Essence to strike immediately. The form drains 5 Essence per second and ends at zero. The two styles cost 10 and 15 Essence respectively, plus 5 endurance each."
+        },
+        {
+          "id": "royal_36",
+          "type": "spell",
+          "req": 36,
+          "name": "Aurelius’s Memorial Maul",
+          "ic": 637,
+          "kind": "Royal weapon",
+          "echo": "Matter Echo · Nearsight",
+          "summary": "Crush · Matter Echo · Melee attack speed debuff",
+          "damageType": "Crush",
+          "range": 150,
+          "target": "One enemy",
+          "duration": "Up to 18s",
+          "description": "Royal Echo deals 110% of its base damage as Matter. Stone dust reduces casting and archery range for 3s. Stonefall slows melee attacks by 10% for 4s.\nBreak Ground (0.55 GR) → Stonefall (0.85 GR).\nCall at 90 Essence to strike immediately. The form drains 5 Essence per second and ends at zero. The two styles cost 10 and 15 Essence respectively, plus 5 endurance each."
+        },
+        {
+          "id": "kings_edge_37",
+          "type": "ability",
+          "req": 37,
+          "name": "King’s Edge",
+          "category": "Passive",
+          "ic": 622,
+          "summary": "+12% damage to opening strikes and royal weapon styles",
+          "description": "The bonus replaces earlier ranks and scales with Spirit Armory alone. Royal Echo is unaffected."
+        },
+        {
+          "id": "crusade_40",
+          "type": "spell",
+          "req": 40,
+          "name": "Crusade",
+          "kind": "Frontal charge",
+          "ic": 1609,
+          "summary": "135 Spirit · Up to 3 enemies · 60s reuse",
+          "damage": 135,
+          "damageType": "Spirit",
+          "target": "Enemy",
+          "power": "12% of maximum",
+          "range": 600,
+          "recast": "60s",
+          "restriction": "Normal form only",
+          "description": "Face an enemy and summon a holy white horse and carriage. After a 1s windup, the carriage charges along the chosen path, striking up to three enemies once each in a lane 100 units wide. Terrain stops the charge."
+        },
+        {
+          "id": "kings_edge_49",
+          "type": "ability",
+          "req": 49,
+          "name": "King’s Edge",
+          "category": "Passive",
+          "ic": 622,
+          "summary": "+15% damage to opening strikes and royal weapon styles",
+          "description": "The bonus replaces earlier ranks and scales with Spirit Armory alone. Royal Echo is unaffected."
+        },
+        {
+          "id": "crusade_50",
+          "type": "spell",
+          "req": 50,
+          "name": "Crusade",
+          "kind": "Frontal charge",
+          "ic": 1609,
+          "summary": "185 Spirit · Up to 3 enemies · 60s reuse",
+          "damage": 185,
+          "damageType": "Spirit",
+          "target": "Enemy",
+          "power": "12% of maximum",
+          "range": 600,
+          "recast": "60s",
+          "restriction": "Normal form only",
+          "description": "Face an enemy and summon a holy white horse and carriage. After a 1s windup, the carriage charges along the chosen path, striking up to three enemies once each in a lane 100 units wide. Terrain stops the charge."
+        }
+      ]
+    }
+  ]
+}
