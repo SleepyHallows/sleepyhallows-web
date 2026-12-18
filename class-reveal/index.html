@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Reveal · Fate — Sleepy Hallows</title>
+<meta name="description" content="Read Fate and Chaos and discover the Guardian of Albion in an illustrated storybook from Sleepy Hallows.">
+<meta property="og:title" content="Fate · Class Reveal | Sleepy Hallows">
+<meta property="og:image" content="https://sleepyhallows.com/class-reveal/art/ancient-magic.webp">
+<meta property="og:url" content="https://sleepyhallows.com/class-reveal/">
+<link rel="canonical" href="https://sleepyhallows.com/class-reveal/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/class-reveal/book.css">
+<link rel="preload" as="image" href="/class-reveal/art/ancient-magic.webp">
+<script src="/class-reveal/book.js" defer></script>
+</head>
+<body>
+<header class="nav gut">
+  <a class="brand" href="/">Sleepy&nbsp;Hallows</a>
+  <nav>
+    <a href="/">Realms</a>
+    <a href="/herald/">Herald</a>
+    <a href="/trainer/">Trainer</a>
+    <a href="/chronicle/">Chronicle</a>
+    <a class="on" aria-current="page" href="/class-reveal/">Class Reveal</a>
+    <a href="/enter/">Enter</a>
+    <a href="/poll/">Poll</a>
+    <a class="discord" href="https://discord.gg/X5FpCJCWA">Discord</a>
+  </nav>
+</header>
+<main id="story" aria-label="Fate storybook">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="branch" viewBox="0 0 124 24">
+        <path d="M0 12h121M5 12c16-1 27-3 38-8-6 6-12 8-19 8 12-1 27-2 42-6-6 4-11 6-20 6m-41 0c16 1 27 3 38 8-6-6-12-8-19-8 12 1 27 2 42 6-6-4-11-6-20-6" stroke="currentColor" fill="none" stroke-width=".9"/>
+        <path d="m73 12 14-3 14 3-14 3zm31 0 5-4 5 4-5 4zm11 0 5-3 4 3-4 3z" fill="currentColor"/>
+      </symbol>
+      <symbol id="floret" viewBox="0 0 128 18">
+        <path fill="none" stroke="currentColor" d="M0 9h46L55 5l9 4 9-4 9 4h46M44 9l11 4 9-4 9 4 11-4"/>
+        <path fill="currentColor" d="m60 9 4-8 4 8-4 8zm-24 0 3-2 3 2-3 2zm50 0 3-2 3 2-3 2z"/>
+      </symbol>
+      <symbol id="nexticon" viewBox="0 0 36 20">
+        <path d="M2 10h31m-9-7 9 7-9 7M6 8l4 2-4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="padlock" viewBox="0 0 20 20">
+        <path d="M6 9V6a4 4 0 0 1 8 0v3M4 9h12v9H4zm6 3v3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="bookbar">
+    <button id="browse" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-1 4 0m-4 3q2-1 4 0m6-3q3-1 4 0m-4 3q3-1 4 0" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4"/></svg>
+      <span>Contents</span>
+    </button>
+    <h1><svg aria-hidden="true"><use href="#branch"/></svg>Fate<svg aria-hidden="true"><use href="#branch"/></svg></h1>
+    <div class="reader-tools">
+      <button id="size" type="button" aria-label="Reading size" aria-haspopup="dialog" title="Reading size">A<small>a</small></button>
+      <button id="focus" type="button" aria-label="Focus mode" aria-pressed="false" title="Focus mode">
+        <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 8V2h6m6 0h6v6m0 6v6h-6m-6 0H2v-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="volumes" role="group" aria-label="Installments">
+    <button type="button" data-volume="0"><b>I</b> Fate and Chaos</button>
+    <button type="button" data-volume="1"><b>II</b> Guardian</button>
+    <span title="Midgard · Unreleased"><b>III</b> Midgard <svg aria-label="Unreleased" role="img"><use href="#padlock"/></svg></span>
+    <span title="Hibernia · Unreleased"><b>IV</b> Hibernia <svg aria-label="Unreleased" role="img"><use href="#padlock"/></svg></span>
+  </div>
+  <div id="reader" hidden>
+    <div id="binding">
+      <div id="spread">
+        <div class="leaf left">
+          <button id="illustration" type="button" aria-label="Enlarge illustration" aria-haspopup="dialog">
+            <img id="plate" alt="">
+            <span class="shadow-label" hidden>In shadow</span>
+            <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.5 10h7m-3.5-3.5v7"/></svg></span>
+          </button>
+        </div>
+        <div class="leaf right" id="page">
+          <div class="ribbon" aria-hidden="true"><i></i></div>
+          <div id="print">
+            <div class="heading">
+              <p id="chapterNo"></p>
+              <h2 id="chapterTitle"></h2>
+              <svg aria-hidden="true"><use href="#floret"/></svg>
+            </div>
+            <div class="prose" id="copy"></div>
+          </div>
+          <div class="turns">
+            <button id="back" type="button" aria-label="Previous page"><svg aria-hidden="true"><use href="#nexticon"/></svg><span>Prev</span></button>
+            <span id="position"></span>
+            <button id="forward" type="button" aria-label="Next page"><span>Next</span><svg aria-hidden="true"><use href="#nexticon"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote" id="notice"></div>
+    <div class="sr" role="status" id="status"></div>
+  </div>
+  <dialog id="contents" aria-label="Table of contents">
+    <button class="close" aria-label="Close" autofocus>×</button>
+    <h2>Contents</h2>
+    <p class="motto">Three realms. Three inheritances. One destiny.</p>
+    <div id="list"></div>
+    <h3>III · Midgard <small>Unreleased</small></h3>
+    <h3>IV · Hibernia <small>Unreleased</small></h3>
+  </dialog>
+  <dialog id="inheritances" aria-label="The three class installments">
+    <button class="close" aria-label="Close" autofocus>×</button>
+    <p class="upcoming">The Nature of Chaos · Unreleased</p>
+    <h2>Three Inheritances</h2>
+    <p class="motto">Three realms. Three inheritances. One destiny.</p>
+    <button id="readGuardian"><b>II</b> Guardian <span>Albion <svg aria-hidden="true"><use href="#nexticon"/></svg></span></button>
+    <div><b>III</b> Midgard <span>Unreleased</span></div>
+    <div><b>IV</b> Hibernia <span>Unreleased</span></div>
+  </dialog>
+  <dialog id="typeMenu" aria-label="Reading size">
+    <button class="close" aria-label="Close" autofocus>×</button>
+    <h2>Reading size</h2>
+    <div><button data-size="0">Standard</button><button data-size="1">Large</button><button data-size="2">Larger</button></div>
+  </dialog>
+  <dialog id="artView" aria-label="Illustration">
+    <button class="close" aria-label="Close" autofocus>×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+  <article id="transcript" aria-label="Fate">
+<h2>I · Fate and Chaos</h2>
+<section data-id="ancient-magic" data-book="0">
+<h3>Ancient Magic</h3>
+<img loading="lazy" src="/class-reveal/art/ancient-magic.webp" alt="A seer follows the glowing leys to a circle of stones in Hibernia.">
+<p>In the groves of Hibernia, mortals and fey once sought the shade of the same trees. The fey came to renew their strength. Mortals found such peace beneath the branches that they believed their prayers had only a little way to travel. There they raised their shrines.</p>
+<p>Great currents of Ancient Magic flowed beneath the roots. Those who traced their course called them ley lines. Wherever the currents crossed, they formed a Node.</p>
+<p>Anyone who entered a sacred grove might feel the presence of a Node. Few were born with an affinity for magic so great that they could follow a single current through miles of earth and stone. Among those few were the first seers.</p>
+<p>The seers were so closely attuned to the leys that they could sense the presence of the Goddess of Fate. Through the currents she sent them visions of events yet to come. People gathered at the shrines to hear what she had revealed. From their worship of the Goddess and the teachings of her seers grew the Old Religion.</p>
+<p>In the oldest tale of their faith, Ancient Magic lay buried so deep that no living thing could reach it. The Goddess called upon the primordial force of <strong>Chaos</strong>, and the bedrock split. A thousand paths opened through the earth. Where the currents rose to meet the roots of the trees, the first sacred groves took life.</p>
+<p>Once the magic flowed freely, Chaos slept.</p>
+<p>At the end of the tale, a seer would ask each pupil to lay a hand upon the earth.</p>
+<p class="speech"><strong>Seer:</strong> The Goddess of Fate keeps the world in balance. The ley lines are sacred to her. The current you feel beneath your hand may sustain a grove a hundred leagues away. If you turn it aside to work a spell here, what becomes of that grove?</p>
+<p>With the pulse of the leys beneath their fingers, the pupils learned the first law of the Old Religion.</p>
+<p class="speech"><strong>Pupil:</strong> We shall never disturb the flow of Ancient Magic through the leys. We shall never use sorcery to change what the Goddess has foretold. Even the attempt is forbidden.</p>
+<p>Sooner or later, a pupil would ask how the seers could divine the future and still keep that law. On the next clear night the seer would lead the pupil to a pool and ask them to find the moon. The pupil would point to its reflection.</p>
+<p class="speech"><strong>Seer:</strong> How much water did you take to see it?</p>
+<p>So it was with divination. The seers set small focus crystals into the rock at a Node. In them they saw the visions the Goddess sent, while the currents flowed on undiminished.</p>
+<p>Over time the Ancient Magic imbued each crystal with the Goddess’s gift of sight. A seer might tend such a stone for a lifetime, but it belonged to the Node. To take it from its place was to defile the shrine.</p>
+</section>
+<section data-id="prophecy" data-book="0">
+<h3>The Hardest Lesson of Divination</h3>
+<img loading="lazy" src="/class-reveal/art/prophecy.webp" alt="Merlin studies a focus crystal in the cavern beneath Albion.">
+<p>Merlin had sworn to protect Arthur Pendragon and the people of Albion. For most of his life, he thought he had made a single promise.</p>
+<p>Long before he took Morgana as his apprentice, Merlin traced the ley lines of Albion to a cavern far beneath the earth. There, at a Node where the currents of all three realms met, he set his first focus crystal into the rock.</p>
+<p>In its depths he saw the field of Camlann. He saw Mordred strike Arthur down. The king turned his head as though looking for someone. His lips moved, but no sound came through the crystal. Then Arthur drew his last breath.</p>
+<p>For weeks Merlin returned each night to study the men who had stood beside the king. In time he put a name to every face. Only his own was missing.</p>
+<p>Over the years Merlin set more crystals into the rock beside the first. Through each he followed a different man across the field. He could have walked Camlann in the dark. He knew where Arthur’s horse would stumble, where the line would break and just where to stand to turn Mordred’s blade aside.</p>
+<p>He could never discover what would keep him from standing there. Years later, in that same cavern, he taught a daughter of Avalon to read the crystals at his side.</p>
+</section>
+<section data-id="avalon" data-book="0">
+<h3>A Daughter of Avalon</h3>
+<img loading="lazy" src="/class-reveal/art/avalon.webp" alt="Morgana tends the blue flame in the window at Avalon.">
+<p>The first spell Morgana ever learned was a little blue flame that would burn all night without oil. Elen, the sorceress who raised her in Avalon, taught it to her. Whenever Elen went away, the child would leave a lamp burning in the window to guide her home.</p>
+<p>In the last years of Uther Pendragon’s reign, that lamp burned through an entire winter.</p>
+<p>Elen had sworn an oath of service to the crown. For months she had sustained a ward over a besieged fortress. By midwinter her hands shook so badly that another woman had to write her plea for relief. Morgana carried the letter to Uther herself.</p>
+<p class="speech"><strong>Uther:</strong> Can she still hold the ward?</p>
+<p class="speech"><strong>Morgana:</strong> Yes, my lord. If you would only read what she says—</p>
+<p class="speech"><strong>Uther:</strong> Then she stays.</p>
+<p>He gave the letter back with the seal unbroken.</p>
+<p>In Avalon they told a hundred stories of Uther’s coldhearted reign. Whenever anyone asked Morgana why she hated him, she told only that one.</p>
+<p>Elen survived the siege, and her oath to the crown outlived Uther. When his son Arthur took the throne, Morgana brought him the same letter.</p>
+<p>Arthur broke the seal. He read the letter twice, then asked Morgana to take him to the woman who had sent it.</p>
+<p class="speech"><strong>Arthur:</strong> My father kept you to your oath long after you had given him all he had a right to ask. I release you from it. Should you ever choose to serve again, you alone will say when you have given enough.</p>
+<p>Elen asked him to stay for supper.</p>
+<p>That evening Morgana watched the son of Uther Pendragon sit at her table, his sleeves rolled up, cutting bread for a woman whose hands still trembled. For the first time she could imagine growing old in a kingdom she loved.</p>
+<p>In the years that followed, Morgana won the respect of the women who studied alongside her in Avalon. Arthur came to seek her counsel, and she trusted him enough to tell him when she thought him wrong.</p>
+<p>When Merlin took her as his apprentice, he taught her the hardest lesson of divination exactly as the seers had taught it to him.</p>
+<p class="speech"><strong>Merlin:</strong> What has been foreseen shall come to pass.</p>
+<p class="speech"><strong>Morgana:</strong> What good is it to see a future no one can change?</p>
+<p class="speech"><strong>Merlin:</strong> If you knew tomorrow would be your last morning with someone you loved, how would you spend it?</p>
+<p class="speech"><strong>Morgana:</strong> Trying to save them.</p>
+<p class="speech"><strong>Merlin:</strong> With what power?</p>
+<p>Morgana laid her palm against the stone.</p>
+<p class="speech"><strong>Morgana:</strong> The Ancient Magic of all three realms flows beneath my hand.</p>
+<p class="speech"><strong>Merlin:</strong> And you know the first law of the Old Religion.</p>
+<p class="speech"><strong>Morgana:</strong> That is what I don’t understand. If Fate cannot be changed, why forbid us to try?</p>
+<p>Merlin knelt beside her.</p>
+<p class="speech"><strong>Merlin:</strong> Because you could draw upon the leys until every current in the world stood still. The Goddess herself would have to awaken Chaos to set them flowing again.</p>
+<p class="speech"><strong>Morgana:</strong> And the one I love?</p>
+<p class="speech"><strong>Merlin:</strong> You would still have to say goodbye.</p>
+<p>In time, at her urging, Merlin gave Morgana a focus crystal of her own and showed her how to set it at the Node beside his. She became his most gifted apprentice. Whenever she came home to Avalon, Elen would ask what the Goddess had shown her. Often they talked by the little blue lamp until sunrise.</p>
+</section>
+<section data-id="promise" data-book="0">
+<h3>The King’s Promise</h3>
+<img loading="lazy" src="/class-reveal/art/promise.webp" alt="Morgana holds the order with its seal unbroken as Arthur looks on.">
+<p>When war came again to the border, Elen offered her services to Arthur.</p>
+<p class="speech"><strong>Morgana:</strong> After everything the crown has taken from you, why would you go back?</p>
+<p class="speech"><strong>Elen:</strong> I used to think of your little lamp, child, and wonder how many others were burning for the men behind my ward.</p>
+<p>That evening, in the cavern beneath Albion, Morgana saw her die.</p>
+<p>She saw a broken gate, the last of the wounded passing beneath it and Elen standing alone in the breach. Morgana knew the light of Elen’s magic as well as she knew her voice. She watched it fail.</p>
+<p>Morgana went straight to Arthur.</p>
+<p class="speech"><strong>Morgana:</strong> She’ll stay as long as there’s a soul left inside those walls. She won’t come away for me, Arthur. She’ll obey an order from her king.</p>
+<p>Arthur wrote an order recalling Elen from the field. Morgana watched him seal it and slip it inside his coat before he rode to relieve the keep.</p>
+<p>Three days later he brought Elen home for burial.</p>
+<p>He had been wounded carrying the last man through the gate. As Morgana helped him out of his bloodstained coat, a folded parchment fell to the floor.</p>
+<p>The seal was unbroken.</p>
+<p class="speech"><strong>Morgana:</strong> You never gave it to her.</p>
+<p class="speech"><strong>Arthur:</strong> I told her what you had seen. I begged her to come away.</p>
+<p class="speech"><strong>Morgana:</strong> I asked you to command her.</p>
+<p class="speech"><strong>Arthur:</strong> I had the order in my hand. She put hers over it and asked if I remembered the promise I made her at your table.</p>
+<p class="speech"><strong>Morgana:</strong> And what did you tell her?</p>
+<p class="speech"><strong>Arthur:</strong> That I would keep it.</p>
+<p>For a long while Morgana stood with the order in her hands.</p>
+<p class="speech"><strong>Morgana:</strong> Your father knew she could still hold the ward. You knew she would never leave those people. What difference did it make to her which of you wore the crown?</p>
+<p>That night Morgana lit the lamp in the window.</p>
+<p>Those who loved her in Avalon were slow to see that Morgana was going mad.</p>
+<p>For weeks she returned to the cavern to watch Elen’s last moments.</p>
+<p>Some nights, as she watched Arthur carry the wounded man to safety, she remembered those same hands cutting bread for Elen.</p>
+<p>On others, she could scarcely bear the sight of him.</p>
+<p>As winter approached, the kinder memories came less often.</p>
+<p>By the first snowfall, she was telling the women of Avalon that Arthur had ordered Elen to stay.</p>
+<p>In her madness, she heard Arthur give the order in Uther’s voice.</p>
+<p>She began asking Merlin to teach her the dark arts by which one mind might command another. Each time he refused, she remembered how little it would have taken to bring Elen home. One word from a king. One spell from a sorcerer.</p>
+<p>While Merlin attended Arthur at court, Morgana slipped away to the cavern and drew upon the Ancient Magic of the leys to master the dark arts in secret. With each new enchantment her power grew. Her anger at Merlin grew with it. How much more had he kept from her? Soon she was plotting to imprison him and steal his magic.</p>
+<p>When word reached Camelot that distant shrines were failing, Merlin asked his apprentice to help him discover the cause. He never suspected her. Morgana had grown so wicked that she counted each shrine he named as a triumph.</p>
+<p>The dark magic she had learned to command now possessed her, slowly poisoning her divinity.</p>
+<p>That night she found him kneeling at the Node. In every crystal before him she saw Arthur die.</p>
+<p class="speech"><strong>Morgana:</strong> Where are you, Merlin?</p>
+<p>He kept his eyes on the little space beside the king.</p>
+<p class="speech"><strong>Merlin:</strong> I have spent half his life trying to find out.</p>
+<p>She sat beside him. Together they watched Arthur fall again.</p>
+<p class="speech"><strong>Morgana:</strong> You told me once that if the Goddess showed me the death of someone I loved, I would still have to say goodbye.</p>
+<p class="speech"><strong>Merlin:</strong> I remember.</p>
+<p class="speech"><strong>Morgana:</strong> Then why does she show us at all?</p>
+<p>Merlin had no answer. After a little while, he began counting the strides between Mordred and the king.</p>
+<p>Once, she would have knelt beside him all night looking for a way to save Arthur. Now, whenever she tried to remember the man who had sat at Elen’s table, all she could see was the unbroken seal.</p>
+<p>By dawn she believed she had her answer. In Elen’s death the Goddess had shown her the cost of trusting a Pendragon. In Arthur’s, she had shown Morgana the way to end their reign.</p>
+<p>Madness had consumed her, and her own thirst for vengeance now spoke with the voice of the Goddess.</p>
+<p>Mordred would kill the king. With Merlin’s power, Morgana would take the crown. And when she commanded someone she loved to come home, they would obey.</p>
+</section>
+<section data-id="hour" data-book="0">
+<h3>The Missing Hour</h3>
+<img loading="lazy" src="/class-reveal/art/hour.webp" alt="Merlin kneels before two visions of the same morning.">
+<p>Merlin had long been able to follow Arthur through the morning of the battle. At dawn he could see himself in the king’s chamber, fastening the silver clasp of Arthur’s cloak. The pin was bent. It always took two tries.</p>
+<p>He had watched himself leave that chamber a hundred times. He knew which stair he took and which guards stood at the door. Each night he returned to the leys hoping to follow his own footsteps a little farther.</p>
+<p>The night after Morgana saw Camlann, the vision ended the moment the clasp slipped into place. He cleaned the crystal and tried again. Before dawn he had tried them all.</p>
+<p>For weeks he returned as soon as the court retired. He followed Arthur down the stair. He looked through the eyes of the guards. He could account for the whole household until the king rode out an hour later. Every glimpse he had ever had of himself in that hour was gone.</p>
+<p>By now Morgana believed her power had surpassed her master’s. She knew he would look through the eyes of every witness to his capture. To keep him from discovering who would betray him, she had cast a veil over the entire hour she needed to take him prisoner.</p>
+<p>She had left him the rest of the day.</p>
+<p>One night, weary of searching the courtyard, Merlin knelt before two crystals set close together. In one he followed Arthur from the royal chamber to Camlann. In the other he searched for the first glimpse of himself <em>after</em> the missing hour.</p>
+<p>As Arthur rode out through the gates, Merlin saw his own hand pressed against a wall of crystal. On every side the same cold surface met his palm. He watched the visions unfold together until, in the first crystal, Mordred raised his sword. In the second, Merlin beat his fists against the walls of his prison.</p>
+<p>All those years, he had searched for his place in the battle.</p>
+<p class="verse"><strong>There it was, a hand’s breadth from Arthur, in the other crystal.</strong></p>
+<p>Merlin would be imprisoned on the very morning of Camlann. The veil hid who would take him and how.</p>
+<p>For the first time in all those years, he let the vision run beyond Arthur’s last breath. He watched the people of Albion bury their king. Then came a day he could never place, however often he returned to it. On that day he saw the fall of Albion.</p>
+<p>The last royal standard came down over Camelot. Across the realm, one by one, the watchfires went out. Merlin waited in the dark for someone to light them again.</p>
+<p>No one came.</p>
+</section>
+<section data-id="merlin" data-book="0">
+<h3>Merlin’s Act of Defiance</h3>
+<img loading="lazy" src="/class-reveal/art/merlin.webp" alt="Merlin holds a crystal beside the watchfires of Albion.">
+<p>At dawn Merlin went to Arthur and told him all that the Goddess had shown him, from the hour of his own imprisonment to the day the last watchfire would go out.</p>
+<p class="speech"><strong>Arthur:</strong> When did you first see me die?</p>
+<p class="speech"><strong>Merlin:</strong> You were still a boy.</p>
+<p class="speech"><strong>Arthur:</strong> Then you have carried the knowledge of my death for most of my life. Let me carry it for what remains.</p>
+<p class="speech"><strong>Merlin:</strong> I have kept the law of the Old Religion all these years. For you, I would break it.</p>
+<p class="speech"><strong>Arthur:</strong> I know. I would sooner face Mordred than have you break faith with the Goddess for my sake. Promise me you will work no spell to spare me.</p>
+<p class="speech"><strong>Merlin:</strong> And what of the first promise I ever made you?</p>
+<p class="speech"><strong>Arthur:</strong> I release you from it.</p>
+<p class="speech"><strong>Merlin:</strong> I swore to protect you and the people of Albion.</p>
+<p class="speech"><strong>Arthur:</strong> I can speak only for myself.</p>
+<p>Merlin gave Arthur his word. It was the last promise he made to his king, and the hardest to keep.</p>
+<p>That night, on the road back to the cavern, he stopped at a watchtower. The men on duty knew him well and made room for him by the fire. One day a watchman on this very hill would look toward Camelot for an answering flame and find himself alone.</p>
+<p>Arthur had always counted on his friend’s one great failing. Merlin could never abandon anyone who still looked to him for help. He had accepted that he would lose his freedom and his king. He could not accept that Albion must fall.</p>
+<p>At the Node he knelt before the crystal in which he had seen the last fire die. For years he had hoped to discover that he had misread a vision. Now he questioned the teaching itself.</p>
+<p class="verse"><em>What if the seers were wrong?</em></p>
+<p>If he left his magic in the hands of those who would come after him, they might yet prevent the fall of Albion. To take the sacred crystals from the Node was to defile it. To use them to overturn the Goddess’s prophecy was to defy Fate herself.</p>
+<p>As he laid his hand flat upon the stone, the last words of the law came back to him.</p>
+<p class="verse"><em>Even the attempt is forbidden.</em></p>
+<p class="speech"><strong>Merlin:</strong> Forgive me.</p>
+<p>He slipped the point of his knife beneath the first crystal and pried it from the rock. The pulse of the Node beat on in his palm.</p>
+<p>One by one he freed the other crystals he had set there. Into each he bound a share of his own magic, including his mastery over time. He gave them his will to defend Albion and a single charge.</p>
+<p class="speech"><strong>Merlin:</strong> Seek out someone who will stand for Albion when I cannot.</p>
+<p>Through the Goddess’s gift of sight, each chosen champion would see the fate of Albion as Merlin had seen it. Only if the champion freely took up his duty would the crystal yield the magic within.</p>
+<p>In the weeks before Camlann, Merlin scattered the crystals across Albion wherever his people stood watch. Some he hid in the walls of keeps. Others he left along the old roads, at bridges and river crossings.</p>
+<p>He had spent half a lifetime trying to be in one place on the day his king fell.</p>
+<p class="verse"><strong>When the hour came for Albion to fall, he meant to be everywhere.</strong></p>
+</section>
+<section data-id="camlann" data-book="0">
+<h3>The Day of Camlann</h3>
+<img loading="lazy" src="/class-reveal/art/camlann.webp" alt="Arthur looks back across the field of Camlann.">
+<p>On the morning of the battle, Merlin took two tries to fasten the bent silver clasp.</p>
+<p class="speech"><strong>Merlin:</strong> You ought to have that mended.</p>
+<p class="speech"><strong>Arthur:</strong> I would, but then you’d have no excuse to see me off.</p>
+<p>The clasp slipped into place. For weeks, this was where the vision had ended. Merlin let his hand rest on Arthur’s shoulder a little longer than he needed to.</p>
+<p>Outside the chamber, Morgana was waiting. She met his eyes and spoke a few quiet words. Under her enchantment he followed her down the stair, past the guards and out of the sunlit courtyard.</p>
+<p>Only when he set foot upon the Node did Merlin break her hold on his mind. The snare she had woven through the leys was already hardening into crystal around him.</p>
+<p>At last Merlin saw what the veil had hidden from him — the betrayal of his most gifted apprentice.</p>
+<p>Above them, Arthur rode out of Camelot.</p>
+<p>Morgana had imprisoned him within a great focus crystal. Through its walls Merlin could see the field of Camlann. He watched Arthur’s horse stumble and the line break. He saw the ground where he had meant to stand.</p>
+<p>When Mordred struck, Arthur turned his head, searching the faces of the men around him. This time Merlin heard what the king had been trying to say.</p>
+<p class="speech"><strong>Arthur:</strong> Merlin.</p>
+<p>Merlin pressed his hand against the crystal.</p>
+<p class="speech"><strong>Merlin:</strong> I am here.</p>
+<p>Only Morgana heard him. Merlin had taught her the hardest lesson of divination in a single breath.</p>
+<p class="verse"><strong>He learned it with Arthur’s last.</strong></p>
+</section>
+<section data-id="chaos" data-book="0">
+<h3>When Fate Awakened Chaos</h3>
+<img loading="lazy" src="/class-reveal/art/chaos.webp" alt="Morgana draws the currents of the leys toward the cavern.">
+<p>Through the walls of Merlin’s prison, Morgana drew his magic into herself. Only then did she discover how much of it he had given away.</p>
+<p>In the rock where he had tended his crystals were little hollows scored by the point of a knife. From the walls of distant keeps, from bridges and river crossings, she could feel the missing stones still beating in time with the Node.</p>
+<p>Morgana meant to claim the whole of Merlin’s power. She seized the currents that bound the stones to the Node and turned them back toward the cavern.</p>
+<p>The stones would yield their magic only to those who freely answered Merlin’s call. The harder Morgana pulled, the slower the currents ran. At shrines across the three realms, seers laid their hands upon the earth and felt the last beat of the leys.</p>
+<p>Morgana released her hold. The earth remained still.</p>
+<p>In the oldest groves of Hibernia, the fey came out from beneath the trees. They had heard, deep among the roots, the sound of stone giving way.</p>
+<p>To restore the balance, the Goddess of Fate had awakened <strong>Chaos</strong>.</p>
+</section>
+<h3 id="nature-of-chaos">The Nature of Chaos</h3><p><em>Unreleased</em></p>
+<h2>II · Guardian</h2><p><em>Albion · The crown passes. The oath endures.</em></p>
+<section data-id="kings" data-book="1" data-shadow="true">
+<h3>The Will of Kings</h3>
+<img loading="lazy" src="/class-reveal/art/kings-shadow.webp" alt="A woman lifts a blue flame toward a face in the mist.">
+<p>In the years after Camlann, soldiers on the walls of Albion’s keeps began to recognize faces in the ranks of the enemy. They had buried some of those men themselves.</p>
+<p>The oldest tales of Albion tell how Arawn came into being with death itself. He created the Inconnu to guide the souls of the departed into his keeping in Annwn, the realm of the dead.</p>
+<p>From the cavern now known as the Dark Spire, Morgana drew upon the leys and the magic she had stolen from Merlin. She summoned the Drakoran horde against Avalon, the city of her childhood. She tore souls from Annwn and compelled the dead to take up arms against their own people.</p>
+<p>In doing so, she broke one of the oldest laws of the Goddess.</p>
+<p class="verse"><em>The living may call upon the dead. The dead alone decide whether to answer.</em></p>
+<p>The women of Avalon tell of the night Morgana found Elen among the dead. She lit a little blue flame in the Dark Spire and called to her across the veil.</p>
+<p class="speech"><strong>Morgana:</strong> I’ve left the lamp burning for you. Will you come home?</p>
+<p class="speech"><strong>Elen:</strong> I am at rest, child. Let me stay.</p>
+<p>Morgana waited beside the lamp until dawn. Then she called a second time, and this time she made it a command.</p>
+<p>Among the souls in Arawn’s keeping were the ancient kings of Albion. On the day he took the crown, each had sworn the same oath before his people.</p>
+<p class="speech"><strong>King:</strong> I will stand between Albion and all who would do her harm.</p>
+<p>For generations the will that sustained the kings had passed into the people who stood beside them. A father who kept watch on the border might leave his children little else. Yet by that spiritual inheritance, a soldier with no claim to the throne could possess the same unyielding will as Arthur himself.</p>
+</section>
+<section data-id="awakening" data-book="1" data-shadow="true">
+<h3>The Awakening</h3>
+<img loading="lazy" src="/class-reveal/art/awakening-shadow.webp" alt="A soldier reaches for a wounded companion beneath a willow.">
+<p>The first of Merlin’s crystals lay hidden at a ford. A company of Albion’s soldiers had crossed the river under a hail of arrows when one of them looked back, saw a wounded companion struggling in the shallows and waded out again to bring him home.</p>
+<p>By the time the two reached shelter, a light was shining beneath the roots of a willow. Only the soldier who had turned back could see it. Merlin’s enchantment had found the will it sought.</p>
+<p>At the first touch of the crystal, the river fell silent. Through the gift of sight the Goddess had left in the stone, a common soldier saw what the greatest seer in Albion had seen.</p>
+<p>The last royal standard came down over Camelot. Along the ridges, one by one, the watchfires went out.</p>
+<p>For a little while the soldier waited in the dark, just as Merlin had done. Then the wounded man’s hand closed around the soldier’s wrist.</p>
+<p class="speech"><strong>Wounded soldier:</strong> Why did you come back for me?</p>
+<p class="speech"><strong>Soldier:</strong> I could still reach you.</p>
+<p>The crystal lay in the soldier’s open palm. From deep within it came the voice of a man who had spent half a lifetime trying to reach his king.</p>
+<p class="speech"><strong>Merlin:</strong> Will you stand for Albion when I cannot?</p>
+<p>The soldier could have laid the crystal back among the roots. Instead, there at the ford, the wounded man heard his companion speak the oath of kings.</p>
+<p class="speech"><strong>Soldier:</strong> I will stand between Albion and all who would do her harm.</p>
+<p>With the last word of the oath, the crystal bound itself to the soldier’s soul for life. Merlin’s magic passed to the first Guardian of Albion.</p>
+<p>That was as far as Merlin’s enchantment was meant to go.</p>
+<p>The wounded man still held his companion’s wrist. Beneath the quick beat of the soldier’s heart, he felt a second, slower pulse.</p>
+<p>It was the pulse of the Node. Merlin had felt it in his palm the night he pried the first crystal from the rock.</p>
+<p>Merlin knew that taking the stones would defile the shrine. Yet in all his years of divination, he had never suspected that the crystals were slowly absorbing the Ancient Magic of the leys.</p>
+<p>When he laid his enchantment upon the stones, he gave each one his unyielding will to defend Albion. Even the volatile power within them succumbed to that will. It wove itself into Merlin’s own magic and into the memories of Arthur he had unwittingly preserved in every crystal.</p>
+<p>Now that sacred power answered to the soldier.</p>
+<p>The oath stirred Merlin’s memories. In one, Arthur was still the boy he had sworn to protect. In another, he was the king who had released Merlin from that promise.</p>
+<p>The Ancient Magic followed the bond between them beyond the grave, opening a channel from the crystal to Arthur and, through him, to the kings of old.</p>
+<p>Deep in Annwn, the kings of Albion heard their own oath in the voice of a common soldier.</p>
+<p class="verse"><strong>And they awoke.</strong></p>
+<p>Through the Guardian’s eyes they looked upon Albion once more. They knew the hills beyond the river, though forests had risen where their armies had camped. They knew the ford. Some had defended it themselves.</p>
+<p>Then they heard the voice that had called the soldier to service.</p>
+<p class="speech"><strong>Merlin:</strong> Will you stand for Albion when I cannot?</p>
+<p>To the soldier beneath the willow, the voice belonged to a stranger. To Arthur Pendragon, it was the voice he had turned to hear at Camlann.</p>
+<p class="speech"><strong>Arthur:</strong> I am here.</p>
+<p>One by one, the kings chose to renew their oath. From their place in Annwn they could now lend their strength through the crystal and put their legendary weapons into mortal hands.</p>
+<p class="verse"><strong>Merlin had meant to give Albion a new generation of guardians.</strong></p>
+<p class="verse"><strong>He had awakened its oldest.</strong></p>
+</section>
+<section data-id="order" data-book="1" data-shadow="true">
+<h3>The Guardians of Albion</h3>
+<img loading="lazy" src="/class-reveal/art/order-shadow.webp" alt="Spectral swords gather around a knight in silhouette.">
+<p>As other crystals came to light, word reached King Constantine of soldiers wielding the weapons of kings long dead. The Avalonian scholars of Merlin’s Academy recognized their founder’s enchantment. From the Inconnu they learned how the kings had answered from Annwn.</p>
+<p>Constantine gathered the chosen champions at Camelot and founded the order of the Guardians. Veterans of Arthur’s court taught them swordcraft. The scholars of the Academy taught them what Merlin could do with a single moment.</p>
+<p>Merlin had once knelt before a crystal, counting the strides between Mordred and Arthur.</p>
+<p>Drawing on the Ancient Magic bound to their souls, his Guardians learned to cross a dozen such strides in a single step.</p>
+<p>A heartbeat before a blade fell, a Guardian could trade places with a companion in its path. A heartbeat later, they could turn back time to mend the wound they had taken in their companion’s stead.</p>
+<p>Each Guardian carried a sword in one hand and kept the other free to summon the spectral weapons of fallen knights to ward off a blow. As one stroke flowed into the next, the bond with the kings grew stronger, until the Guardian could call upon a king by name and wield his weapon.</p>
+<p>The Old Religion forbade even the greatest seer to take a single crystal from its Node. Now the very power the seers had sworn to protect lay in the hands of the Guardians. Each was free to wield it according to their own judgment.</p>
+<p>The crystals had chosen them for the same fierce devotion to Albion that had led Merlin to defile the Node.</p>
+<p class="verse"><strong>He had unknowingly entrusted them with a power that had never been his to give.</strong></p>
+</section>
+<section data-id="arthur" data-book="1" data-shadow="true">
+<h3>The Once and Future King</h3>
+<img loading="lazy" src="/class-reveal/art/arthur-shadow.webp" alt="Two swords shine beneath the shadow of a crowned king.">
+<p>Of all the weapons the kings have entrusted to the Guardians, only one appears twice.</p>
+<p>When Arthur Pendragon answers, a spectral image of Excalibur takes the place of the Guardian’s sword. As the blade falls, the Guardian draws on Merlin’s mastery of time to hold that moment open for a heartbeat. An echo of Excalibur appears in the free hand.</p>
+<p>A shield may turn the first stroke aside. The Guardian can still strike again.</p>
+<p class="verse"><strong>Even Fate must face Excalibur twice.</strong></p>
+<p>Legend promises that Arthur will return in Albion’s hour of greatest need. Whether he will ride through the gates of Camelot again, even the Guardians cannot say.</p>
+<p>In the practice yards of Camelot, the Guardians have a name for each blade.</p>
+<p class="verse"><em>The King Who Was.</em></p>
+<p class="verse"><em>The King Who Will Be.</em></p>
+</section>
+  </article>
+</main>
+</body>
+</html>
